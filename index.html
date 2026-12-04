@@ -19,8 +19,8 @@
             --accent-primary: #3b82f6;
             --accent-hover: #2563eb;
             --accent-soft: #eff6ff;
-            --dark-btn: #0f172a;
-            --dark-btn-hover: #1e293b;
+            --teal-btn: #0d9488;
+            --teal-btn-hover: #0f766e;
 
             --radius-xl: 16px;
             --radius-lg: 12px;
@@ -52,7 +52,7 @@
         }
 
         .topbar {
-            background-color: rgba(255, 255, 255, 0.92);
+            background-color: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--border-light);
             padding: 12px 24px;
@@ -305,11 +305,11 @@
             display: flex;
             flex-direction: column;
             gap: 20px;
-            flex: 0.9;
+            flex: 0.95;
         }
 
         .column-right {
-            flex: 1.25;
+            flex: 1.2;
         }
 
         #panel-step1 {
@@ -324,22 +324,15 @@
             flex-direction: column;
         }
 
-        /* 右カラム上段：STEP 2（コンパクト） */
         #panel-step2 {
             flex: 0 0 auto;
             display: flex;
             flex-direction: column;
         }
 
-        #panel-step2 .panel-header {
-            padding: 12px 20px;
-        }
+        #panel-step2 .panel-header { padding: 12px 20px; }
+        #panel-step2 .panel-body { padding: 14px 20px; }
 
-        #panel-step2 .panel-body {
-            padding: 14px 20px;
-        }
-
-        /* 右カラム下段：STEP 3（大きく確保） */
         #panel-step3 {
             flex: 1 1 auto;
             display: flex;
@@ -354,7 +347,7 @@
 
         .panel {
             background-color: var(--bg-surface);
-            border: none;
+            border: 1px solid rgba(226, 232, 240, 0.85);
             border-radius: var(--radius-xl);
             box-shadow: var(--shadow-lg);
             overflow: hidden;
@@ -363,7 +356,6 @@
 
         .panel:hover {
             box-shadow: var(--shadow-floating);
-            transform: translateY(-1px);
         }
 
         .panel-header {
@@ -418,13 +410,13 @@
         #transcript-input {
             width: 100%;
             flex: 1 1 auto;
-            min-height: 480px;
-            padding: 18px;
-            border: 2px solid var(--border-light);
+            min-height: 400px;
+            padding: 16px;
+            border: 1.5px solid var(--border-light);
             border-radius: var(--radius-lg);
             font-family: inherit;
-            font-size: 0.96rem;
-            line-height: 1.8;
+            font-size: 0.94rem;
+            line-height: 1.75;
             color: var(--text-primary);
             background-color: var(--bg-subtle);
             resize: vertical;
@@ -436,6 +428,94 @@
             border-color: var(--accent-primary);
             background-color: var(--bg-surface);
             box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
+        }
+
+        /* 音声解析オーバーレイ（STEP 1用） */
+        .audio-overlay {
+            display: none;
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(4px);
+            border-radius: var(--radius-lg);
+            z-index: 15;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* 参加者ヒント＆発話ごとAI話者分離エリア */
+        .speaker-tools-box {
+            margin-top: 12px;
+            padding: 10px 12px;
+            background-color: #f8fafc;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .speaker-hint-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .speaker-hint-input {
+            flex: 1 1 200px;
+            padding: 7px 11px;
+            border: 1px solid var(--border-medium);
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-family: inherit;
+            background-color: #ffffff;
+            color: var(--text-primary);
+        }
+
+        .speaker-hint-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+        }
+
+        .speaker-action-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-diarize {
+            flex: 1 1 auto;
+            padding: 8px 14px;
+            border-radius: var(--radius-md);
+            border: none;
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+            color: #ffffff;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 3px 8px rgba(13, 148, 136, 0.25);
+            transition: all 0.15s;
+            font-family: inherit;
+        }
+        .btn-diarize:hover:not(:disabled) {
+            background: linear-gradient(135deg, #0d9488, #0f766e);
+            transform: translateY(-1px);
+        }
+        .btn-diarize:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
         }
 
         .input-footer-hint {
@@ -473,15 +553,16 @@
             font-size: 0.78rem;
             font-weight: 700;
             border: 1px solid var(--border-medium);
-            background-color: var(--bg-subtle);
+            background-color: #ffffff;
             color: var(--text-secondary);
             cursor: pointer;
             font-family: inherit;
             transition: all 0.15s;
         }
-        .btn-sub:hover {
-            background-color: #e2e8f0;
-            color: var(--text-primary);
+        .btn-sub:hover:not(:disabled) {
+            background-color: var(--accent-soft);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
         }
 
         /* コンパクト化された STEP 2 設定ブロック */
@@ -508,18 +589,18 @@
         }
 
         .preset-btn {
-            padding: 3px 9px;
-            border-radius: 12px;
+            padding: 4px 11px;
+            border-radius: 14px;
             border: 1px solid var(--border-medium);
             background-color: #ffffff;
             color: var(--text-secondary);
-            font-size: 0.75rem;
+            font-size: 0.76rem;
             font-weight: 700;
             cursor: pointer;
             font-family: inherit;
             transition: all 0.15s;
         }
-        .preset-btn:hover {
+        .preset-btn:hover, .preset-btn.active {
             border-color: var(--accent-primary);
             color: var(--accent-primary);
             background-color: var(--accent-soft);
@@ -661,18 +742,18 @@
         }
 
         .btn-primary {
-            width: 100%; padding: 11px 18px;
-            background: linear-gradient(135deg, #1e293b, #0f172a);
+            width: 100%; padding: 12px 18px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
             color: #ffffff; border: none; border-radius: var(--radius-lg);
-            font-size: 0.95rem; font-weight: 700; cursor: pointer;
+            font-size: 0.96rem; font-weight: 700; cursor: pointer;
             display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            transition: all 0.2s; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+            transition: all 0.2s; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
         }
 
         .btn-primary:hover {
             transform: translateY(-1px);
-            box-shadow: 0 6px 15px rgba(15, 23, 42, 0.28);
-            background: linear-gradient(135deg, #334155, #1e293b);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.36);
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
         }
 
         .btn-primary:disabled {
@@ -885,7 +966,7 @@
         }
 
         .processing-overlay {
-            display: none; position: absolute; inset: 0; background: rgba(255, 255, 255, 0.9);
+            display: none; position: absolute; inset: 0; background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(4px); justify-content: center; align-items: center; flex-direction: column;
             gap: 14px; z-index: 10; border-radius: 0 0 var(--radius-xl) var(--radius-xl);
         }
@@ -1120,7 +1201,7 @@
 </head>
 <body>
     <div id="toast-container"></div>
-    <input type="file" id="transcript-file-input" accept=".txt,.vtt,.srt,text/plain" style="display:none;">
+    <input type="file" id="transcript-file-input" accept=".txt,.vtt,.srt,.mp3,.m4a,.wav,text/plain,audio/*" style="display:none;">
 
     <header class="topbar">
         <div class="topbar-inner">
@@ -1129,7 +1210,7 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
                 </div>
                 <h1 class="brand-title">議事録ヒーロー</h1>
-                <span class="brand-sub">会議テキスト構造化・AIアシスタント</span>
+                <span class="brand-sub">会議テキスト・音声構造化 AIアシスタント</span>
             </div>
             <div class="header-actions">
                 <button class="api-toggle-btn" id="history-toggle-btn">
@@ -1182,28 +1263,44 @@
                 <div class="panel-header">
                     <div class="panel-title-group">
                         <span class="step-badge">STEP 1</span>
-                        <h2 class="panel-title">会議の内容（文字起こし・日本語 / 英語対応）</h2>
+                        <h2 class="panel-title">会議の内容（テキスト・音声対応）</h2>
                     </div>
                     <div class="meta-actions">
                         <span id="char-count">0 文字</span>
-                        <button class="btn-sm" id="btn-import-file" title=".txt / .vtt / .srt ファイルを読み込み">ファイル読込</button>
+                        <button class="btn-sm" id="btn-import-file" title="テキスト(.txt/.vtt/.srt)または音声(.mp3/.m4a/.wav)を読み込み">ファイル読込</button>
                         <button class="link-btn" id="btn-clear-transcript">クリア</button>
                         <button type="button" id="btn-sample-data" class="btn-sub">サンプル入力</button>
                     </div>
                 </div>
                 <div class="panel-body">
                     <div class="textarea-wrapper" id="transcript-dropzone">
-                        <textarea id="transcript-input" placeholder="日本語・英語の会議文字起こしやメモを貼り付けるか、.txt / .vtt / .srt ファイルをドラッグ＆ドロップしてください..."></textarea>
+                        <div class="audio-overlay" id="audio-processing-overlay">
+                            <div class="spinner"></div>
+                            <div id="audio-status-text" style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary);">🎙️ AIが音声を聞き取り、声質から話者を分離しています...</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">音声の長さによっては数十秒かかる場合があります</div>
+                        </div>
+                        <textarea id="transcript-input" placeholder="日本語・英語の会議文字起こしやメモを貼り付けるか、&#10;・テキスト（.txt / .vtt / .srt）&#10;・音声ファイル（.mp3 / .m4a / .wav）※声質から話者を自動判別&#10;をドラッグ＆ドロップしてください..."></textarea>
                     </div>
-                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 10px; background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: var(--radius-md); font-size: 0.8rem;">
-                        <span style="font-weight: 700; color: var(--text-secondary);">🔄 話者名の一括置換:</span>
-                        <input type="text" id="replace-from" placeholder="置換前（例: スピーカー1）" style="padding: 4px 8px; border: 1px solid var(--border-medium); border-radius: 6px; font-size: 0.78rem; width: 145px; font-family: inherit;">
-                        <span style="color: var(--text-muted);">→</span>
-                        <input type="text" id="replace-to" placeholder="置換後（例: 田中部長）" style="padding: 4px 8px; border: 1px solid var(--border-medium); border-radius: 6px; font-size: 0.78rem; width: 145px; font-family: inherit;">
-                        <button type="button" id="btn-replace-text" class="btn-sub">置換実行</button>
+
+                    <!-- 参加者ヒント ＋ 発話ごとのAI自動話者分離 -->
+                    <div class="speaker-tools-box">
+                        <div class="speaker-hint-row">
+                            <span style="font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); white-space: nowrap;">👥 参加者ヒント:</span>
+                            <input type="text" id="participants-hint" class="speaker-hint-input" placeholder="例：佐藤（PM）、鈴木（開発）、高橋（デザイン）">
+                        </div>
+                        <div class="speaker-action-row">
+                            <button type="button" id="btn-ai-diarize" class="btn-diarize" title="同じスピーカーや話者名なしの文章を、1発言ずつAIが話者分離します">🤖 発話ごとにAI話者分離</button>
+                            <div style="display:flex; align-items:center; gap:4px;">
+                                <input type="text" id="replace-from" placeholder="置換前" style="padding: 5px 7px; border: 1px solid var(--border-medium); border-radius: 6px; font-size: 0.76rem; width: 76px; font-family: inherit;">
+                                <span style="color: var(--text-muted); font-size: 0.75rem;">→</span>
+                                <input type="text" id="replace-to" placeholder="置換後" style="padding: 5px 7px; border: 1px solid var(--border-medium); border-radius: 6px; font-size: 0.76rem; width: 76px; font-family: inherit;">
+                                <button type="button" id="btn-replace-text" class="btn-sub" style="padding: 5px 8px;">置換</button>
+                            </div>
+                        </div>
                     </div>
+
                     <div class="input-footer-hint">
-                        <span>対応形式：テキスト（.txt）・字幕ファイル（.vtt / .srt）／日本語・英語会議体対応</span>
+                        <span>対応：.txt / .vtt / .srt / 音声(.mp3 .m4a .wav)</span>
                         <span id="autosave-status">自動保存：待機中</span>
                     </div>
                 </div>
@@ -1480,14 +1577,13 @@
         const FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
 
         const OUTPUT_PLACEHOLDER_HTML = `<div class="placeholder-box" contenteditable="false">
-            左側の「STEP 1」に日本語または英語の会議テキストを入力し、右上の「STEP 2」で条件を選んで「議事録を作成する」を押してください。<br><br>
-            色やマーカーは、文字をドラッグ選択してボタンをクリックするか、先に色を選んで範囲選択し<strong>Enterキー</strong>を押すと適用できます。<br>
-            再調整した文章は「元に戻す」ボタンでいつでも前の状態へ戻せます。
+            左側の「STEP 1」に会議テキストまたは音声ファイル（.mp3 / .m4a / .wav）を入力し、右上の「STEP 2」で条件を選んで「議事録を作成する」を押してください。<br><br>
+            同じスピーカーで話している場合は、STEP 1の「参加者ヒント」を入力して<strong>「🤖 発話ごとにAI話者分離」</strong>を押すと発言者ごとに自動で分けられます。
         </div>`;
 
         let selectedVolume = 5;
-        let armedStyle = null; // { type: 'color' | 'marker' | 'bold', value: string, label: string }
-        let undoStack = []; // 再調整前のHTML履歴スタック
+        let armedStyle = null;
+        let undoStack = [];
 
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('output-text').innerHTML = OUTPUT_PLACEHOLDER_HTML;
@@ -1507,6 +1603,7 @@
             initCustomScripts();
             initEnterFormatMode();
             initPresetsAndSample();
+            initSpeakerDiarization();
             restoreAutosave();
             renderHistoryList();
             updateUndoButtonState();
@@ -1530,6 +1627,8 @@
                 updateCharCount();
                 saveAutosave();
             });
+
+            document.getElementById('participants-hint').addEventListener('input', saveAutosave);
 
             const outputEl = document.getElementById('output-text');
             outputEl.addEventListener('input', () => {
@@ -1613,13 +1712,78 @@
             });
 
             setTimeout(() => {
-                showBotTooltip("こんにちは！質問があればクリックしてね！");
+                showBotTooltip("こんにちは！音声読込や話者分離もできるよ！");
             }, 900);
         });
 
         function updateCharCount() {
             const len = document.getElementById('transcript-input').value.length;
             document.getElementById('char-count').innerText = `${len.toLocaleString()} 文字`;
+        }
+
+        // ---------------- 発話ごとのAI自動話者分離（テキスト版） ----------------
+        function initSpeakerDiarization() {
+            const diarizeBtn = document.getElementById('btn-ai-diarize');
+            if (!diarizeBtn) return;
+
+            diarizeBtn.addEventListener('click', async () => {
+                const apiKey = getApiKey();
+                if (!apiKey) {
+                    document.getElementById('api-drawer').classList.add('open');
+                    document.getElementById('api-key-input').focus();
+                    return showToast("先にGemini APIキーを設定してください。");
+                }
+
+                const textarea = document.getElementById('transcript-input');
+                const rawText = textarea.value.trim();
+                if (!rawText) return showToast("先に会議のテキストを入力してください。");
+
+                const participantsHint = document.getElementById('participants-hint').value.trim();
+                const hintRule = participantsHint
+                    ? `【参加者リスト（ヒント）】\n${participantsHint}\n※上記の参加者名や役割を最優先で当てはめてください。`
+                    : `※会話内の呼びかけ（「〇〇さん」）、自己紹介、担当領域（進行役・開発・営業など）から話者を推測してください。名前が分からない場合は「話者A（進行）」「話者B（開発）」のように役割付きで区別してください。`;
+
+                const prompt = `あなたは高精度な会議文字起こしエディタです。以下の【文字起こしテキスト】は、同じマイクで複数人が話したため話者ラベルが同一（「スピーカー1」など）になっているか、話者名が記載されていません。
+会話の文脈、質問と回答の切り替わり、敬語・口調の違い、呼びかけを分析し、**1発言ごとに話者を分離して書き直してください**。
+
+${hintRule}
+
+【出力ルール】
+・発言内容や数値、固有名詞は改変・要約せず、元の発言を忠実に残してください。
+・各発言の先頭を「発言者名：発言内容」の形式で統一してください。
+・前置きや解説は一切不要です。話者分離後の文字起こし本文のみを出力してください。
+
+【文字起こしテキスト】
+${rawText}`;
+
+                const overlay = document.getElementById('audio-processing-overlay');
+                const statusText = document.getElementById('audio-status-text');
+                const bot = document.getElementById('ai-bot');
+
+                statusText.innerText = '🤖 AIが会話の文脈から1発言ずつ話者を分離しています...';
+                overlay.style.display = 'flex';
+                diarizeBtn.disabled = true;
+                bot.classList.add('thinking');
+                showBotTooltip("誰が話しているか分析中...", 4000);
+
+                try {
+                    const separatedText = await callGeminiWithFallback(apiKey, prompt);
+                    textarea.value = separatedText.trim();
+                    updateCharCount();
+                    saveAutosave();
+                    showToast("発話ごとの話者分離が完了しました！");
+                    bot.classList.remove('thinking');
+                    bot.classList.add('happy');
+                    showBotTooltip("話者を分けたよ！", 2500);
+                    setTimeout(() => bot.classList.remove('happy'), 2500);
+                } catch (err) {
+                    showToast("話者分離に失敗しました：" + (err.message || "エラー"));
+                    bot.classList.remove('thinking');
+                } finally {
+                    overlay.style.display = 'none';
+                    diarizeBtn.disabled = false;
+                }
+            });
         }
 
         // ---------------- プリセット・サンプル入力 ----------------
@@ -1638,6 +1802,7 @@
 佐藤：では、権限管理機能は保留事項として次回12月10日の定例で優先度を決めましょう。リリース日は12月4日で確定とします。`;
                     const textarea = document.getElementById('transcript-input');
                     textarea.value = sampleText;
+                    document.getElementById('participants-hint').value = '佐藤（PM）、鈴木（開発リード）、高橋（デザイン）、田中（営業）';
                     updateCharCount();
                     saveAutosave();
                     showToast("サンプルの会議テキストを入力しました！");
@@ -1664,6 +1829,8 @@
 
             document.querySelectorAll('.preset-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
+                    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
                     const cfg = presetConfigs[btn.dataset.preset];
                     if (!cfg) return;
                     document.querySelectorAll('#options-container input[type="checkbox"]').forEach(cb => {
@@ -1705,13 +1872,11 @@
             };
 
             const handleFormatAction = (btnEl, styleObj) => {
-                // すでに文字がドラッグ選択されていれば即適用
                 if (isOutputTextSelected()) {
                     applyArmedStyleToSelection(styleObj);
                     return;
                 }
 
-                // 未選択の場合は待機モード（選択してEnter）を切り替え
                 if (armedStyle && armedStyle.type === styleObj.type && armedStyle.value === styleObj.value) {
                     armedStyle = null;
                     clearArmedVisuals();
@@ -1775,7 +1940,6 @@
                 });
             });
 
-            // テキスト範囲選択中に Enter キーを押したときの適用処理
             outputEl.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' && !e.isComposing && armedStyle && isOutputTextSelected()) {
                     e.preventDefault();
@@ -1783,7 +1947,6 @@
                 }
             });
 
-            // 話者名の一括置換ボタン
             document.getElementById('btn-replace-text')?.addEventListener('click', () => {
                 const fromStr = document.getElementById('replace-from').value;
                 const toStr = document.getElementById('replace-to').value;
@@ -1801,7 +1964,6 @@
                 showToast(`「${fromStr}」を「${toStr}」に ${count}件 置換しました！`);
             });
 
-            // AIロボットのワンクリック質問チップ
             document.querySelectorAll('.qa-chip').forEach(chip => {
                 chip.addEventListener('click', () => {
                     const qaInput = document.getElementById('qa-input');
@@ -1911,11 +2073,13 @@
         // ---------------- 自動保存・履歴機能 ----------------
         function saveAutosave() {
             const transcript = document.getElementById('transcript-input').value;
+            const participantsHint = document.getElementById('participants-hint')?.value || '';
             const outputEl = document.getElementById('output-text');
             const hasOutput = !outputEl.querySelector('.placeholder-box') && outputEl.innerHTML.trim() !== '';
 
             const payload = {
                 transcript,
+                participantsHint,
                 outputHtml: hasOutput ? outputEl.innerHTML : '',
                 updatedAt: new Date().toISOString()
             };
@@ -1935,6 +2099,9 @@
                 if (data.transcript) {
                     document.getElementById('transcript-input').value = data.transcript;
                     updateCharCount();
+                }
+                if (data.participantsHint) {
+                    document.getElementById('participants-hint').value = data.participantsHint;
                 }
                 if (data.outputHtml && data.outputHtml.trim()) {
                     document.getElementById('output-text').innerHTML = data.outputHtml;
@@ -2019,7 +2186,7 @@
             showToast("履歴を削除しました。");
         }
 
-        // ---------------- ファイル読み込み（.txt / .vtt / .srt） ----------------
+        // ---------------- ファイル読み込み（テキスト ＋ 音声ファイル声質話者分離） ----------------
         function initFileImport() {
             const fileInput = document.getElementById('transcript-file-input');
             const importBtn = document.getElementById('btn-import-file');
@@ -2029,7 +2196,7 @@
             importBtn.addEventListener('click', () => fileInput.click());
             fileInput.addEventListener('change', () => {
                 if (fileInput.files && fileInput.files[0]) {
-                    readTranscriptFile(fileInput.files[0]);
+                    handleIncomingFile(fileInput.files[0]);
                     fileInput.value = '';
                 }
             });
@@ -2051,9 +2218,20 @@
             dropzone.addEventListener('drop', (e) => {
                 const files = e.dataTransfer && e.dataTransfer.files;
                 if (files && files[0]) {
-                    readTranscriptFile(files[0]);
+                    handleIncomingFile(files[0]);
                 }
             });
+
+            function handleIncomingFile(file) {
+                const lower = file.name.toLowerCase();
+                const isAudio = file.type.startsWith('audio/') || /\.(mp3|m4a|wav|aac|ogg|flac)$/i.test(lower);
+
+                if (isAudio) {
+                    transcribeAudioWithDiarization(file);
+                } else {
+                    readTranscriptFile(file);
+                }
+            }
 
             function readTranscriptFile(file) {
                 const reader = new FileReader();
@@ -2068,6 +2246,94 @@
                 };
                 reader.readAsText(file, 'utf-8');
             }
+
+            async function transcribeAudioWithDiarization(file) {
+                const apiKey = getApiKey();
+                if (!apiKey) {
+                    document.getElementById('api-drawer').classList.add('open');
+                    document.getElementById('api-key-input').focus();
+                    return showToast("音声文字起こしには先にGemini APIキーを設定してください。");
+                }
+
+                if (file.size > 20 * 1024 * 1024) {
+                    return showToast("音声ファイルは20MB以下のものをご利用ください。");
+                }
+
+                const overlay = document.getElementById('audio-processing-overlay');
+                const statusText = document.getElementById('audio-status-text');
+                const bot = document.getElementById('ai-bot');
+
+                statusText.innerText = `🎙️ 「${file.name}」の音声を解析し、声質から話者を分離中...`;
+                overlay.style.display = 'flex';
+                bot.classList.add('thinking');
+                showBotTooltip("音声を聞き取っているよ...", 5000);
+
+                try {
+                    const base64Data = await fileToBase64(file);
+                    const mimeType = resolveAudioMimeType(file);
+                    const participantsHint = document.getElementById('participants-hint').value.trim();
+
+                    const hintInstruction = participantsHint
+                        ? `【参加者ヒント】${participantsHint}\n※声のトーンや会話内の呼びかけから、可能な限り上記の参加者名を当てはめてください。`
+                        : `※声質（声の高さ・トーン・話し方）と会話内の呼びかけから話者を聞き分け、「話者A（進行）」「話者B」または実名で区別してください。`;
+
+                    const audioPrompt = `この会議音声を正確に文字起こししてください。
+特に、1つのマイクで複数人が話している可能性を考慮し、**声質の違いと会話の文脈から発言者を一人ひとり分離**して出力してください。
+
+${hintInstruction}
+
+【出力ルール】
+・発言ごとに改行し、「発言者名：発言内容」の形式で記述してください。
+・相槌や言い淀みは読みやすく整えつつ、発言の要旨や数値・固有名詞は漏らさず記録してください。
+・前置きや解説は不要です。文字起こし本文のみを出力してください。`;
+
+                    const contents = [
+                        { text: audioPrompt },
+                        { inlineData: { mimeType: mimeType, data: base64Data } }
+                    ];
+
+                    const transcribedText = await callGeminiWithFallback(apiKey, contents, () => {
+                        statusText.innerText = '予備モデルで音声を再解析中...';
+                    });
+
+                    textarea.value = transcribedText.trim();
+                    updateCharCount();
+                    saveAutosave();
+                    showToast(`音声「${file.name}」の文字起こし・話者分離が完了しました！`);
+                    bot.classList.remove('thinking');
+                    bot.classList.add('happy');
+                    showBotTooltip("音声から文字起こしできたよ！", 3000);
+                    setTimeout(() => bot.classList.remove('happy'), 3000);
+                } catch (err) {
+                    showToast("音声解析エラー：" + (err.message || "読み込みに失敗しました"));
+                    bot.classList.remove('thinking');
+                } finally {
+                    overlay.style.display = 'none';
+                }
+            }
+        }
+
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const result = String(reader.result || '');
+                    const base64 = result.split(',')[1] || '';
+                    resolve(base64);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function resolveAudioMimeType(file) {
+            if (file.type && file.type.startsWith('audio/')) return file.type;
+            const lower = file.name.toLowerCase();
+            if (lower.endsWith('.mp3')) return 'audio/mp3';
+            if (lower.endsWith('.m4a')) return 'audio/mp4';
+            if (lower.endsWith('.wav')) return 'audio/wav';
+            if (lower.endsWith('.ogg')) return 'audio/ogg';
+            return 'audio/mp3';
         }
 
         function parseTranscriptByExtension(filename, rawText) {
@@ -2449,14 +2715,14 @@
             return escaped.replace(/\*\*(.+?)\*\*/g, `<span style="${appliedStyle}">$1</span>`);
         }
 
-        async function callGeminiWithFallback(apiKey, prompt, onRetryCallback) {
+        async function callGeminiWithFallback(apiKey, contentsPayload, onRetryCallback) {
             const ai = new GoogleGenAI({ apiKey: apiKey });
             let lastError = null;
 
             for (let i = 0; i < FALLBACK_MODELS.length; i++) {
                 const modelName = FALLBACK_MODELS[i];
                 try {
-                    const response = await ai.models.generateContent({ model: modelName, contents: prompt });
+                    const response = await ai.models.generateContent({ model: modelName, contents: contentsPayload });
                     return response.text;
                 } catch (error) {
                     lastError = error;
@@ -2542,19 +2808,25 @@
 
             const langMode = document.getElementById('output-language').value;
             const highlightMode = document.querySelector('input[name="ai-highlight"]:checked')?.value || 'none';
+            const participantsHint = document.getElementById('participants-hint').value.trim();
 
             const highlightInstruction = highlightMode === 'none'
                 ? '強調のための「**」などのMarkdown記号は一切使用しないでください。'
                 : '重要な結論、数値、期限、担当者などのキーワードのみを「**重要語句**」のようにアスタリスク2つで囲んで強調してください。見出し全体は囲まないでください。';
 
+            const hintSection = participantsHint
+                ? `\n【参加者ヒント】\n${participantsHint}\n`
+                : '';
+
             const prompt = `あなたは優秀なビジネス書記です（日本語・英語双方の会議体やビジネス慣習に精通しています）。以下の【会議の文字起こし】をもとに、指定された条件で読みやすく構造化された議事録を作成してください。
 【出力項目】
 ${selectedItems.map(item => `■ ${item}`).join('\n')}
-【情報量のレベル】10段階中「${selectedVolume}」
+【情報量のレベル】10段階中「${selectedVolume}」${hintSection}
 【言語・会議体ルール】
 ・${getLanguageInstruction(langMode)}
 【出力ルール】
 ・文字起こしに記載がない項目は「記載なし」とする。
+・同じスピーカー名で複数人が話している場合も、文脈や呼びかけから話者を判別してタスクの「担当者」や発言者を正確に記載する。
 ・タスクは「内容」「担当者」「期限」を明記する。
 ・${highlightInstruction}
 ・前置きは不要。本文のみ出力。
