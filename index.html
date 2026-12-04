@@ -337,6 +337,13 @@
             flex: 1 1 auto;
             display: flex;
             flex-direction: column;
+            overflow: visible; /* ドロップダウンメニューが切れないように調整 */
+        }
+
+        #panel-step3 .panel-header {
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+            position: relative;
+            z-index: 20;
         }
 
         #panel-step3 .panel-body {
@@ -410,7 +417,7 @@
         #transcript-input {
             width: 100%;
             flex: 1 1 auto;
-            min-height: 400px;
+            min-height: 360px;
             padding: 16px;
             border: 1.5px solid var(--border-light);
             border-radius: var(--radius-lg);
@@ -447,16 +454,16 @@
             text-align: center;
         }
 
-        /* 参加者ヒント＆発話ごとAI話者分離エリア */
+        /* 参加者ヒント＆発話ごとAI話者分離＆複数一括置換エリア */
         .speaker-tools-box {
             margin-top: 12px;
-            padding: 10px 12px;
+            padding: 12px;
             background-color: #f8fafc;
             border: 1.5px solid var(--border-light);
             border-radius: var(--radius-md);
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 10px;
         }
 
         .speaker-hint-row {
@@ -483,16 +490,8 @@
             box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
         }
 
-        .speaker-action-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
         .btn-diarize {
-            flex: 1 1 auto;
+            width: 100%;
             padding: 8px 14px;
             border-radius: var(--radius-md);
             border: none;
@@ -518,6 +517,69 @@
             cursor: not-allowed;
         }
 
+        /* 複数人一括置換リスト */
+        .replace-section {
+            border-top: 1px dashed var(--border-medium);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .replace-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .replace-rows-container {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .replace-pair-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .replace-pair-row input {
+            flex: 1 1 0;
+            min-width: 70px;
+            padding: 5px 8px;
+            border: 1px solid var(--border-medium);
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-family: inherit;
+            background-color: #ffffff;
+            color: var(--text-primary);
+        }
+
+        .replace-pair-row input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .btn-remove-row {
+            background: none;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 4px;
+            line-height: 1;
+        }
+        .btn-remove-row:hover {
+            color: #ef4444;
+            background-color: #fee2e2;
+        }
+
         .input-footer-hint {
             margin-top: 8px;
             font-size: 0.78rem;
@@ -532,7 +594,7 @@
         .meta-actions {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             font-size: 0.82rem;
             color: var(--text-muted);
             font-weight: 500;
@@ -563,6 +625,28 @@
             background-color: var(--accent-soft);
             border-color: var(--accent-primary);
             color: var(--accent-primary);
+        }
+
+        .sample-select-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .sample-select {
+            padding: 4px 6px;
+            border-radius: 6px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            border: 1px solid var(--border-medium);
+            background-color: #ffffff;
+            color: var(--text-primary);
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .sample-select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
         }
 
         /* コンパクト化された STEP 2 設定ブロック */
@@ -600,10 +684,16 @@
             font-family: inherit;
             transition: all 0.15s;
         }
-        .preset-btn:hover, .preset-btn.active {
+        .preset-btn:hover {
             border-color: var(--accent-primary);
             color: var(--accent-primary);
             background-color: var(--accent-soft);
+        }
+        .preset-btn.active {
+            border-color: var(--accent-primary);
+            color: #ffffff;
+            background-color: var(--accent-primary);
+            box-shadow: 0 2px 6px rgba(59, 130, 246, 0.25);
         }
 
         .options-grid { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -944,6 +1034,8 @@
             flex: 1 1 auto;
             display: flex;
             flex-direction: column;
+            border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+            overflow: hidden;
         }
 
         #output-text {
@@ -980,17 +1072,18 @@
 
         .dropdown-menu { position: relative; display: inline-block; }
         .dropdown-content {
-            display: none; position: absolute; right: 0;
-            background-color: var(--bg-surface); min-width: 185px;
+            display: none; position: absolute; right: 0; top: 100%;
+            background-color: var(--bg-surface); min-width: 195px;
             box-shadow: var(--shadow-floating);
             border: 1px solid var(--border-light); border-radius: var(--radius-md);
-            z-index: 100; overflow: hidden; margin-top: 6px;
+            z-index: 200; overflow: hidden; margin-top: 6px;
         }
         .dropdown-menu.show .dropdown-content { display: block; animation: slideDown 0.2s ease; }
 
         .dropdown-item {
-            color: var(--text-primary); padding: 9px 14px; text-decoration: none;
+            color: var(--text-primary); padding: 10px 14px; text-decoration: none;
             display: block; font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: background-color 0.15s;
+            white-space: nowrap;
         }
         .dropdown-item:hover { background-color: var(--bg-subtle); color: var(--accent-primary); }
 
@@ -1269,7 +1362,14 @@
                         <span id="char-count">0 文字</span>
                         <button class="btn-sm" id="btn-import-file" title="テキスト(.txt/.vtt/.srt)または音声(.mp3/.m4a/.wav)を読み込み">ファイル読込</button>
                         <button class="link-btn" id="btn-clear-transcript">クリア</button>
-                        <button type="button" id="btn-sample-data" class="btn-sub">サンプル入力</button>
+                        <div class="sample-select-group">
+                            <select id="sample-pattern-select" class="sample-select" title="サンプルの種類を選択">
+                                <option value="standard">標準会議</option>
+                                <option value="audio_like">音声文字起こし風</option>
+                                <option value="english">英語会議</option>
+                            </select>
+                            <button type="button" id="btn-sample-data" class="btn-sub">サンプル入力</button>
+                        </div>
                     </div>
                 </div>
                 <div class="panel-body">
@@ -1282,19 +1382,36 @@
                         <textarea id="transcript-input" placeholder="日本語・英語の会議文字起こしやメモを貼り付けるか、&#10;・テキスト（.txt / .vtt / .srt）&#10;・音声ファイル（.mp3 / .m4a / .wav）※声質から話者を自動判別&#10;をドラッグ＆ドロップしてください..."></textarea>
                     </div>
 
-                    <!-- 参加者ヒント ＋ 発話ごとのAI自動話者分離 -->
+                    <!-- 参加者ヒント ＋ 発話ごとのAI自動話者分離 ＋ 複数人一括置換 -->
                     <div class="speaker-tools-box">
                         <div class="speaker-hint-row">
                             <span style="font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); white-space: nowrap;">👥 参加者ヒント:</span>
                             <input type="text" id="participants-hint" class="speaker-hint-input" placeholder="例：佐藤（PM）、鈴木（開発）、高橋（デザイン）">
                         </div>
-                        <div class="speaker-action-row">
-                            <button type="button" id="btn-ai-diarize" class="btn-diarize" title="同じスピーカーや話者名なしの文章を、1発言ずつAIが話者分離します">🤖 発話ごとにAI話者分離</button>
-                            <div style="display:flex; align-items:center; gap:4px;">
-                                <input type="text" id="replace-from" placeholder="置換前" style="padding: 5px 7px; border: 1px solid var(--border-medium); border-radius: 6px; font-size: 0.76rem; width: 76px; font-family: inherit;">
-                                <span style="color: var(--text-muted); font-size: 0.75rem;">→</span>
-                                <input type="text" id="replace-to" placeholder="置換後" style="padding: 5px 7px; border: 1px solid var(--border-medium); border-radius: 6px; font-size: 0.76rem; width: 76px; font-family: inherit;">
-                                <button type="button" id="btn-replace-text" class="btn-sub" style="padding: 5px 8px;">置換</button>
+                        <button type="button" id="btn-ai-diarize" class="btn-diarize" title="同じスピーカーや話者名なしの文章を、1発言ずつAIが話者分離します">🤖 発話ごとにAI話者分離</button>
+
+                        <!-- 複数人対応の一括置換エリア -->
+                        <div class="replace-section">
+                            <div class="replace-header">
+                                <span style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary);">🔄 話者名・語句の一括置換（複数登録可）</span>
+                                <div style="display: flex; align-items: center; gap: 6px;">
+                                    <button type="button" id="btn-add-replace-row" class="btn-sub" style="padding: 3px 8px; font-size: 0.74rem;">＋ 行追加</button>
+                                    <button type="button" id="btn-replace-text" class="btn-sm btn-sm-accent" style="padding: 3px 10px; font-size: 0.75rem;">一括置換</button>
+                                </div>
+                            </div>
+                            <div class="replace-rows-container" id="replace-rows-container">
+                                <div class="replace-pair-row">
+                                    <input type="text" class="replace-from-input" placeholder="置換前（例：スピーカー1）">
+                                    <span style="color: var(--text-muted); font-size: 0.75rem;">→</span>
+                                    <input type="text" class="replace-to-input" placeholder="置換後（例：佐藤）">
+                                    <button type="button" class="btn-remove-row" title="この行を削除" style="visibility: hidden;">×</button>
+                                </div>
+                                <div class="replace-pair-row">
+                                    <input type="text" class="replace-from-input" placeholder="置換前（例：スピーカー2）">
+                                    <span style="color: var(--text-muted); font-size: 0.75rem;">→</span>
+                                    <input type="text" class="replace-to-input" placeholder="置換後（例：鈴木）">
+                                    <button type="button" class="btn-remove-row" title="この行を削除">×</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1318,9 +1435,9 @@
                     </div>
                     <div class="preset-bar" style="margin-bottom: 0;">
                         <span style="font-size: 0.78rem; color: var(--text-secondary); font-weight: 700;">プリセット：</span>
-                        <button type="button" class="preset-btn" data-preset="regular">定例会議（簡潔）</button>
-                        <button type="button" class="preset-btn" data-preset="client">商談・社外向け</button>
-                        <button type="button" class="preset-btn" data-preset="brainstorm">ブレスト・アイデア出し</button>
+                        <button type="button" class="preset-btn" data-preset="regular" title="クリックで適用 / もう一度クリックで解除">定例会議（簡潔）</button>
+                        <button type="button" class="preset-btn" data-preset="client" title="クリックで適用 / もう一度クリックで解除">商談・社外向け</button>
+                        <button type="button" class="preset-btn" data-preset="brainstorm" title="クリックで適用 / もう一度クリックで解除">ブレスト・アイデア出し</button>
                     </div>
                 </div>
                 <div class="panel-body">
@@ -1439,12 +1556,10 @@
                         <button class="link-btn" id="btn-clear-output" title="生成結果をクリアして初期状態に戻す">クリア</button>
                         <button class="btn-sm" id="btn-copy-tasks" title="タスク項目だけを抜き出してコピー">タスク抽出</button>
                         <button class="btn-sm" id="btn-copy-email" title="共有用メール文面を作成してコピー">共有メール作成</button>
-                        <button class="btn-sm" id="btn-copy">
+                        <button class="btn-sm btn-sm-accent" id="btn-copy" title="装飾付き・テキスト両対応でクリップボードにコピー">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                             <span>コピー</span>
                         </button>
-                        <button type="button" class="btn-sm" id="btn-copy-rich">書式付きコピー</button>
-                        <button type="button" class="btn-sm" id="btn-copy-slack">Slack用コピー</button>
 
                         <div class="dropdown-menu" id="download-dropdown">
                             <button class="btn-sm" id="btn-download-toggle">
@@ -1584,6 +1699,7 @@
         let selectedVolume = 5;
         let armedStyle = null;
         let undoStack = [];
+        let activePresetName = null;
 
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('output-text').innerHTML = OUTPUT_PLACEHOLDER_HTML;
@@ -1604,6 +1720,7 @@
             initEnterFormatMode();
             initPresetsAndSample();
             initSpeakerDiarization();
+            initMultiReplace();
             restoreAutosave();
             renderHistoryList();
             updateUndoButtonState();
@@ -1650,11 +1767,24 @@
                 showToast("生成結果をクリアしました。");
             });
 
-            document.getElementById('btn-check-all').addEventListener('click', () => toggleAllOptions(true));
-            document.getElementById('btn-uncheck-all').addEventListener('click', () => toggleAllOptions(false));
+            document.getElementById('btn-check-all').addEventListener('click', () => {
+                clearActivePreset();
+                toggleAllOptions(true);
+            });
+            document.getElementById('btn-uncheck-all').addEventListener('click', () => {
+                clearActivePreset();
+                toggleAllOptions(false);
+            });
 
             document.querySelectorAll('#options-container input[type="checkbox"]').forEach(cb => {
-                cb.addEventListener('change', () => updateCheckboxVisual(cb));
+                cb.addEventListener('change', () => {
+                    clearActivePreset();
+                    updateCheckboxVisual(cb);
+                });
+            });
+
+            document.querySelectorAll('input[name="ai-highlight"]').forEach(radio => {
+                radio.addEventListener('change', () => clearActivePreset());
             });
 
             const customCheckbox = document.getElementById('opt-custom');
@@ -1685,8 +1815,6 @@
             document.getElementById('btn-copy-tasks').addEventListener('click', copyTasksOnly);
             document.getElementById('btn-copy-email').addEventListener('click', copyShareEmail);
             document.getElementById('btn-copy').addEventListener('click', copyToClipboard);
-            document.getElementById('btn-copy-rich').addEventListener('click', copyToClipboard);
-            document.getElementById('btn-copy-slack').addEventListener('click', copySlackFormat);
 
             document.getElementById('btn-download-toggle').addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -1719,6 +1847,91 @@
         function updateCharCount() {
             const len = document.getElementById('transcript-input').value.length;
             document.getElementById('char-count').innerText = `${len.toLocaleString()} 文字`;
+        }
+
+        function clearActivePreset() {
+            activePresetName = null;
+            document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        }
+
+        // ---------------- 複数人対応の一括置換機能 ----------------
+        function initMultiReplace() {
+            const container = document.getElementById('replace-rows-container');
+            const addBtn = document.getElementById('btn-add-replace-row');
+            const execBtn = document.getElementById('btn-replace-text');
+
+            const createRow = (fromPlaceholder = '置換前', toPlaceholder = '置換後') => {
+                const row = document.createElement('div');
+                row.className = 'replace-pair-row';
+                row.innerHTML = `
+                    <input type="text" class="replace-from-input" placeholder="${fromPlaceholder}">
+                    <span style="color: var(--text-muted); font-size: 0.75rem;">→</span>
+                    <input type="text" class="replace-to-input" placeholder="${toPlaceholder}">
+                    <button type="button" class="btn-remove-row" title="この行を削除">×</button>
+                `;
+                row.querySelector('.btn-remove-row').addEventListener('click', () => {
+                    if (container.children.length > 1) {
+                        row.remove();
+                    }
+                });
+                return row;
+            };
+
+            container.querySelectorAll('.btn-remove-row').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const row = e.target.closest('.replace-pair-row');
+                    if (row && container.children.length > 1) {
+                        row.remove();
+                    }
+                });
+            });
+
+            addBtn.addEventListener('click', () => {
+                const nextNum = container.children.length + 1;
+                const newRow = createRow(`置換前（例：スピーカー${nextNum}）`, '置換後（例：高橋）');
+                container.appendChild(newRow);
+                newRow.querySelector('.replace-from-input').focus();
+            });
+
+            execBtn.addEventListener('click', () => {
+                const textarea = document.getElementById('transcript-input');
+                let text = textarea.value;
+                if (!text) return showToast("先に会議のテキストを入力してください。");
+
+                const pairs = [];
+                container.querySelectorAll('.replace-pair-row').forEach(row => {
+                    const fromStr = row.querySelector('.replace-from-input').value;
+                    const toStr = row.querySelector('.replace-to-input').value;
+                    if (fromStr) {
+                        pairs.push({ fromStr, toStr });
+                    }
+                });
+
+                if (pairs.length === 0) {
+                    return showToast("置換前の文字を1つ以上入力してください。");
+                }
+
+                // 長い文字列から順に置換して部分一致の衝突を防ぐ
+                const sortedPairs = [...pairs].sort((a, b) => b.fromStr.length - a.fromStr.length);
+                let totalCount = 0;
+
+                sortedPairs.forEach(({ fromStr, toStr }) => {
+                    if (text.includes(fromStr)) {
+                        const count = text.split(fromStr).length - 1;
+                        totalCount += count;
+                        text = text.split(fromStr).join(toStr);
+                    }
+                });
+
+                if (totalCount === 0) {
+                    return showToast("該当する文字は見つかりませんでした。");
+                }
+
+                textarea.value = text;
+                updateCharCount();
+                saveAutosave();
+                showToast(`${pairs.length}パターン・合計 ${totalCount}件 を一括置換しました！`);
+            });
         }
 
         // ---------------- 発話ごとのAI自動話者分離（テキスト版） ----------------
@@ -1786,12 +1999,16 @@ ${rawText}`;
             });
         }
 
-        // ---------------- プリセット・サンプル入力 ----------------
+        // ---------------- プリセット（選択解除対応）・サンプル入力（3パターン） ----------------
         function initPresetsAndSample() {
             const sampleBtn = document.getElementById('btn-sample-data');
-            if (sampleBtn) {
-                sampleBtn.addEventListener('click', () => {
-                    const sampleText = `2026年11月26日 10:00〜10:45 オンライン会議（Zoom）
+            const sampleSelect = document.getElementById('sample-pattern-select');
+
+            const samplePatterns = {
+                standard: {
+                    label: '標準会議',
+                    hint: '佐藤（PM）、鈴木（開発リード）、高橋（デザイン）、田中（営業）',
+                    text: `2026年11月26日 10:00〜10:45 オンライン会議（Zoom）
 参加者：佐藤（PM）、鈴木（開発リード）、高橋（デザイン）、田中（営業）
 
 佐藤：本日は来月リリース予定の新機能「AI議事録自動共有」の最終スケジュール確認を行います。開発の進捗はいかがですか？
@@ -1799,13 +2016,43 @@ ${rawText}`;
 高橋：UIの最終チェックも明日の夕方までに完了させます。ヘルプガイドの文言だけ佐藤さんに確認をお願いしたいです。
 佐藤：承知しました。明日15時までに確認して返信します。営業側での顧客案内はどうなっていますか？
 田中：既存顧客50社への先行案内メールの準備が整いました。リリース日の12月4日に合わせて配信します。なお、エンタープライズプラン向けの権限管理機能については、要望が多いため次回フェーズで検討したいです。
-佐藤：では、権限管理機能は保留事項として次回12月10日の定例で優先度を決めましょう。リリース日は12月4日で確定とします。`;
+佐藤：では、権限管理機能は保留事項として次回12月10日の定例で優先度を決めましょう。リリース日は12月4日で確定とします。`
+                },
+                audio_like: {
+                    label: '音声文字起こし風（1マイク録音）',
+                    hint: '山田（営業部長）、伊藤（マーケ担当）、中村（カスタマーサクセス）',
+                    text: `【録音データ自動文字起こし（2026年12月2日 14:00〜14:30 第2会議室）】
+スピーカー1：えー、それでは第4四半期の法人向けキャンペーンの振り返りと、来月の施策について話し合いましょう。伊藤さん、広告のCVRはどうでしたか？
+スピーカー1：はい、マーケの伊藤です。先月のWeb広告経由のリード獲得数は120件で、目標の100件を20%上回りました。ただ、商談化率がまだ15%にとどまっているので、資料請求後のフォローメールを改善したいと考えています。
+スピーカー1：なるほど。そのフォロー体制について、カスタマーサクセスの中村さん側で何か気づきはありますか？
+スピーカー1：中村です。実際に商談化したお客様からは「導入事例をもっと見たい」という声が多いです。来週水曜日、12月9日までに製造業向けの導入事例PDFを2本作成して共有します。
+スピーカー1：助かります。では伊藤さんは、その事例PDFを組み込んだステップメールを12月14日までに設定してください。私、山田の方で予算追加の稟議を今週金曜までに通しておきます。次回は12月16日14時から進捗を確認しましょう。`
+                },
+                english: {
+                    label: '英語・グローバル会議',
+                    hint: 'Alice (Product Manager), Bob (Backend Eng), Charlie (QA Lead)',
+                    text: `Date: December 3, 2026 | 09:00 - 09:30 JST (Google Meet)
+Attendees: Alice (Product Manager), Bob (Backend Eng), Charlie (QA Lead)
+
+Alice: Good morning everyone. Let's review our readiness for the v2.4 payment gateway release scheduled for December 11. Bob, how is the Stripe webhook migration going?
+Bob: The migration script is complete and tested on staging. However, we noticed a latency spike when processing batch refunds over 500 items. I will optimize the database query and deploy a patch by December 6.
+Charlie: Thanks Bob. Once that patch is up, my QA team will run full regression and load testing from December 7 to December 9. One blocker is that we still need test credentials for the APAC sandbox environment.
+Alice: I'll follow up with the vendor today and get those APAC sandbox credentials to you by tomorrow noon. Also, let's put the multi-currency invoicing feature on hold until Q1 next year due to compliance review.
+Bob: Sounds good to me.
+Alice: Great, so December 11 remains our target launch date. Let's reconvene on December 10 for final sign-off.`
+                }
+            };
+
+            if (sampleBtn && sampleSelect) {
+                sampleBtn.addEventListener('click', () => {
+                    const selectedKey = sampleSelect.value || 'standard';
+                    const sample = samplePatterns[selectedKey] || samplePatterns.standard;
                     const textarea = document.getElementById('transcript-input');
-                    textarea.value = sampleText;
-                    document.getElementById('participants-hint').value = '佐藤（PM）、鈴木（開発リード）、高橋（デザイン）、田中（営業）';
+                    textarea.value = sample.text;
+                    document.getElementById('participants-hint').value = sample.hint;
                     updateCharCount();
                     saveAutosave();
-                    showToast("サンプルの会議テキストを入力しました！");
+                    showToast(`サンプル「${sample.label}」を入力しました！`);
                 });
             }
 
@@ -1829,19 +2076,34 @@ ${rawText}`;
 
             document.querySelectorAll('.preset-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
+                    const presetKey = btn.dataset.preset;
+
+                    // すでに選択中のプリセットを再クリックした場合は解除
+                    if (activePresetName === presetKey) {
+                        clearActivePreset();
+                        toggleAllOptions(false);
+                        setVolumeLevel(5, false);
+                        const noneRadio = document.getElementById('hl-none');
+                        if (noneRadio) noneRadio.checked = true;
+                        showToast(`プリセット「${btn.innerText}」を解除しました。`);
+                        return;
+                    }
+
                     document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
-                    const cfg = presetConfigs[btn.dataset.preset];
+                    activePresetName = presetKey;
+
+                    const cfg = presetConfigs[presetKey];
                     if (!cfg) return;
                     document.querySelectorAll('#options-container input[type="checkbox"]').forEach(cb => {
                         cb.checked = cfg.ids.includes(cb.id);
                         updateCheckboxVisual(cb);
                     });
                     document.getElementById('opt-custom-input').disabled = true;
-                    setVolumeLevel(cfg.volume);
+                    setVolumeLevel(cfg.volume, false);
                     const radio = document.querySelector(`input[name="ai-highlight"][value="${cfg.highlight}"]`);
                     if (radio) radio.checked = true;
-                    showToast(`プリセット「${btn.innerText}」を適用しました！`);
+                    showToast(`プリセット「${btn.innerText}」を適用しました！（再クリックで解除）`);
                 });
             });
         }
@@ -1945,23 +2207,6 @@ ${rawText}`;
                     e.preventDefault();
                     applyArmedStyleToSelection(armedStyle);
                 }
-            });
-
-            document.getElementById('btn-replace-text')?.addEventListener('click', () => {
-                const fromStr = document.getElementById('replace-from').value;
-                const toStr = document.getElementById('replace-to').value;
-                const textarea = document.getElementById('transcript-input');
-                if (!fromStr) return showToast("置換前の文字を入力してください。");
-                if (!textarea.value.includes(fromStr)) {
-                    return showToast(`「${fromStr}」は見つかりませんでした。`);
-                }
-                const count = textarea.value.split(fromStr).length - 1;
-                textarea.value = textarea.value.split(fromStr).join(toStr);
-                updateCharCount();
-                saveAutosave();
-                document.getElementById('replace-from').value = '';
-                document.getElementById('replace-to').value = '';
-                showToast(`「${fromStr}」を「${toStr}」に ${count}件 置換しました！`);
             });
 
             document.querySelectorAll('.qa-chip').forEach(chip => {
@@ -2429,17 +2674,18 @@ ${hintInstruction}
             segments.forEach(seg => {
                 seg.addEventListener('mousedown', () => {
                     isDraggingVolume = true;
-                    setVolumeLevel(parseInt(seg.dataset.val, 10));
+                    setVolumeLevel(parseInt(seg.dataset.val, 10), true);
                 });
                 seg.addEventListener('mouseenter', () => {
-                    if (isDraggingVolume) setVolumeLevel(parseInt(seg.dataset.val, 10));
+                    if (isDraggingVolume) setVolumeLevel(parseInt(seg.dataset.val, 10), true);
                 });
-                seg.addEventListener('click', () => setVolumeLevel(parseInt(seg.dataset.val, 10)));
+                seg.addEventListener('click', () => setVolumeLevel(parseInt(seg.dataset.val, 10), true));
             });
             window.addEventListener('mouseup', () => isDraggingVolume = false);
         }
 
-        function setVolumeLevel(level) {
+        function setVolumeLevel(level, userTriggered = false) {
+            if (userTriggered) clearActivePreset();
             selectedVolume = level;
             document.querySelectorAll('.volume-segment').forEach(seg => {
                 const val = parseInt(seg.dataset.val, 10);
@@ -2612,17 +2858,6 @@ ${hintInstruction}
             await writePlainText(emailBody, "共有用メール文面をコピーしました！", "メール文面を作ったよ！");
         }
 
-        async function copySlackFormat() {
-            const text = getCurrentMinutesText();
-            if (!text) return showToast("先に議事録を作成してください。");
-
-            const slackText = text
-                .replace(/^■\s*(.*)$/gm, '*【$1】*')
-                .replace(/^・\s*/gm, '• ');
-
-            await writePlainText(slackText, "Slack用フォーマットでコピーしました！", "Slack用にコピーしたよ！");
-        }
-
         async function copyToClipboard() {
             const outputEl = document.getElementById('output-text');
             if (outputEl.querySelector('.placeholder-box') || !outputEl.innerText.trim()) {
@@ -2638,7 +2873,7 @@ ${hintInstruction}
                         'text/plain': new Blob([plainText], { type: 'text/plain' })
                     });
                     await navigator.clipboard.write([clipboardItem]);
-                    showToast("書式付きでコピーしました！");
+                    showToast("コピーしました！");
                     showBotTooltip("コピー完了だよ！");
                     return;
                 }
@@ -2652,7 +2887,7 @@ ${hintInstruction}
                 sel.addRange(range);
                 document.execCommand('copy');
                 sel.removeAllRanges();
-                showToast("書式付きでコピーしました！");
+                showToast("コピーしました！");
                 showBotTooltip("コピー完了だよ！");
             } catch (err) {
                 showToast("コピーに失敗しました。手動で選択してください。");
