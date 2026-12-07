@@ -71,219 +71,68 @@
             gap: 16px;
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+        .brand { display: flex; align-items: center; gap: 12px; }
 
         .brand-icon {
-            width: 36px;
-            height: 36px;
+            width: 36px; height: 36px;
             background: linear-gradient(135deg, var(--accent-primary), var(--accent-hover));
             color: #ffffff;
             border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: flex; align-items: center; justify-content: center;
             box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
         }
 
-        .brand-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: -0.01em;
-            color: var(--text-primary);
-            margin: 0;
-        }
-
-        .brand-sub {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            margin-left: 8px;
-            padding-left: 12px;
-            border-left: 2px solid var(--border-light);
-            font-weight: 500;
-        }
-
+        .brand-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text-primary); margin: 0; }
+        .brand-sub { font-size: 0.85rem; color: var(--text-secondary); margin-left: 8px; padding-left: 12px; border-left: 2px solid var(--border-light); font-weight: 500; }
         @media (max-width: 640px) { .brand-sub { display: none; } }
 
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+        .header-actions { display: flex; align-items: center; gap: 10px; }
 
         .api-toggle-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-light);
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--text-secondary);
-            cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: var(--shadow-sm);
-            font-family: inherit;
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 16px; background-color: var(--bg-surface);
+            border: 1px solid var(--border-light); border-radius: 20px;
+            font-size: 0.85rem; font-weight: 700; color: var(--text-secondary);
+            cursor: pointer; transition: all 0.2s ease; box-shadow: var(--shadow-sm); font-family: inherit;
         }
+        .api-toggle-btn:hover { border-color: var(--border-medium); transform: translateY(-1px); box-shadow: var(--shadow-md); }
 
-        .api-toggle-btn:hover {
-            border-color: var(--border-medium);
-            transform: translateY(-1px);
-            box-shadow: var(--shadow-md);
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; background-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2); }
+        .status-dot.connected { background-color: #10b981; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2); }
+
+        .api-drawer, .history-drawer {
+            display: none; background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--border-light); padding: 16px 24px;
+            box-shadow: var(--shadow-md); position: relative; z-index: 49;
         }
-
-        .status-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background-color: #f59e0b;
-            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
-        }
-
-        .status-dot.connected {
-            background-color: #10b981;
-            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
-        }
-
-        .api-drawer {
-            display: none;
-            background-color: var(--bg-surface);
-            border-bottom: 1px solid var(--border-light);
-            padding: 16px 24px;
-            box-shadow: var(--shadow-md);
-            position: relative;
-            z-index: 49;
-        }
-
-        .api-drawer.open { display: block; animation: slideDown 0.3s ease-out; }
+        .api-drawer.open, .history-drawer.open { display: block; animation: slideDown 0.25s ease-out; }
 
         @keyframes slideDown {
             from { transform: translateY(-10px); opacity: 0; }
             to { transform: translateY(0); opacity: 1; }
         }
 
-        .api-drawer-inner {
-            max-width: 1440px;
-            margin: 0 auto;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .api-drawer-info {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            flex: 1 1 300px;
-        }
-
-        .api-drawer-form {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-grow: 1;
-            max-width: 500px;
-        }
-
+        .api-drawer-inner, .history-drawer-inner { max-width: 1440px; margin: 0 auto; }
+        .api-drawer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+        .api-drawer-info { font-size: 0.85rem; color: var(--text-secondary); flex: 1 1 300px; }
+        .api-drawer-form { display: flex; align-items: center; gap: 8px; flex-grow: 1; max-width: 500px; }
         .api-drawer-form input {
-            flex-grow: 1;
-            padding: 10px 14px;
-            border: 1px solid var(--border-medium);
-            border-radius: var(--radius-md);
-            font-size: 0.9rem;
-            background-color: var(--bg-canvas);
-            transition: all 0.2s;
-            font-family: inherit;
+            flex-grow: 1; padding: 10px 14px; border: 1px solid var(--border-medium);
+            border-radius: var(--radius-md); font-size: 0.9rem; background-color: var(--bg-canvas);
+            transition: all 0.2s; font-family: inherit;
         }
+        .api-drawer-form input:focus { outline: none; border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); background-color: #fff; }
 
-        .api-drawer-form input:focus {
-            outline: none;
-            border-color: var(--accent-primary);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
-            background-color: #fff;
-        }
-
-        .history-drawer {
-            display: none;
-            background-color: #ffffff;
-            border-bottom: 1px solid var(--border-light);
-            padding: 18px 24px;
-            box-shadow: var(--shadow-md);
-            position: relative;
-            z-index: 48;
-        }
-
-        .history-drawer.open { display: block; animation: slideDown 0.25s ease-out; }
-
-        .history-drawer-inner {
-            max-width: 1440px;
-            margin: 0 auto;
-        }
-
-        .history-header-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-            gap: 12px;
-        }
-
-        .history-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 12px;
-            max-height: 240px;
-            overflow-y: auto;
-        }
-
+        .history-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 12px; }
+        .history-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; max-height: 240px; overflow-y: auto; }
         .history-card {
-            background-color: var(--bg-subtle);
-            border: 1px solid var(--border-light);
-            border-radius: var(--radius-md);
-            padding: 12px 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            transition: all 0.15s;
+            background-color: var(--bg-subtle); border: 1px solid var(--border-light);
+            border-radius: var(--radius-md); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;
         }
-
-        .history-card:hover {
-            border-color: var(--accent-primary);
-            background-color: #ffffff;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .history-meta {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            font-weight: 700;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .history-preview {
-            font-size: 0.85rem;
-            color: var(--text-primary);
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            line-height: 1.5;
-        }
-
-        .history-card-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 8px;
-            margin-top: 4px;
-        }
+        .history-card:hover { border-color: var(--accent-primary); background-color: #ffffff; box-shadow: var(--shadow-sm); }
+        .history-meta { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; display: flex; justify-content: space-between; }
+        .history-preview { font-size: 0.85rem; color: var(--text-primary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .history-card-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 
         /* ---------------- ワークスペース（左：STEP 1 ＋ STEP 2、右：STEP 3） ---------------- */
         .workspace {
@@ -314,41 +163,26 @@
             min-width: 0;
         }
 
-        #panel-step1 {
+        #panel-step1, #panel-step2 {
             flex: 0 0 auto;
             display: flex;
             flex-direction: column;
         }
 
-        #panel-step1 .panel-header { padding: 11px 18px; }
-        #panel-step1 .panel-body { padding: 14px 18px; }
-
-        #panel-step2 {
-            flex: 0 0 auto;
-            display: flex;
-            flex-direction: column;
-        }
-
-        #panel-step2 .panel-header { padding: 11px 18px; }
-        #panel-step2 .panel-body { padding: 14px 18px; }
+        #panel-step1 .panel-header, #panel-step2 .panel-header { padding: 11px 18px; }
+        #panel-step1 .panel-body, #panel-step2 .panel-body { padding: 14px 18px; }
 
         #panel-step3 {
             flex: 1 1 auto;
             display: flex;
             flex-direction: column;
-            overflow: visible; /* ドロップダウンメニューが切れないように調整 */
+            overflow: visible;
         }
 
         #panel-step3 .panel-header {
             border-radius: var(--radius-xl) var(--radius-xl) 0 0;
             position: relative;
             z-index: 20;
-        }
-
-        #panel-step3 .panel-body {
-            flex: 1 1 auto;
-            display: flex;
-            flex-direction: column;
         }
 
         .panel {
@@ -360,9 +194,7 @@
             transition: transform 0.2s, box-shadow 0.2s;
         }
 
-        .panel:hover {
-            box-shadow: var(--shadow-floating);
-        }
+        .panel:hover { box-shadow: var(--shadow-floating); }
 
         .panel-header {
             padding: 14px 22px;
@@ -378,26 +210,125 @@
         .panel-title-group { display: flex; align-items: center; gap: 10px; }
 
         .step-badge {
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            color: #ffffff;
+            font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; color: #ffffff;
             background: linear-gradient(135deg, var(--accent-primary), var(--accent-hover));
-            padding: 4px 10px;
-            border-radius: 20px;
-            box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+            padding: 4px 10px; border-radius: 20px; box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
         }
 
-        .panel-title {
-            font-size: 1.02rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin: 0;
-        }
-
+        .panel-title { font-size: 1.02rem; font-weight: 700; color: var(--text-primary); margin: 0; }
         .panel-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
         .panel-body { padding: 18px 22px; }
+
+        /* ---------------- ライブ録音コントロールバー（STEP 1） ---------------- */
+        .recording-bar {
+            background: linear-gradient(135deg, #fff1f2 0%, #fef2f2 100%);
+            border: 1.5px solid #fecdd3;
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .recording-bar.is-recording {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+        }
+
+        .recording-btn-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-rec {
+            flex: 1 1 140px;
+            padding: 7px 10px;
+            border-radius: var(--radius-md);
+            border: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.15s;
+            font-family: inherit;
+        }
+
+        .btn-rec-mic {
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(225, 29, 72, 0.25);
+        }
+        .btn-rec-mic:hover:not(:disabled) { background: linear-gradient(135deg, #e11d48, #be123c); transform: translateY(-1px); }
+
+        .btn-rec-web {
+            background: linear-gradient(135deg, #7c3aed, #6d28d9);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(109, 40, 217, 0.25);
+        }
+        .btn-rec-web:hover:not(:disabled) { background: linear-gradient(135deg, #6d28d9, #5b21b6); transform: translateY(-1px); }
+
+        .btn-rec:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        .recording-active-panel {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .recording-bar.is-recording .recording-btn-row { display: none; }
+        .recording-bar.is-recording .recording-active-panel { display: flex; }
+
+        .rec-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #b91c1c;
+        }
+
+        .rec-pulse-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #ef4444;
+            animation: recPulse 1s infinite;
+        }
+
+        @keyframes recPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(0.8); }
+        }
+
+        .btn-rec-stop {
+            padding: 7px 14px;
+            border-radius: var(--radius-md);
+            border: none;
+            background-color: #1e293b;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: inherit;
+        }
+        .btn-rec-stop:hover { background-color: #0f172a; }
+
+        .rec-hint-text {
+            font-size: 0.72rem;
+            color: #9f1239;
+            line-height: 1.4;
+        }
 
         .textarea-wrapper {
             position: relative;
@@ -414,13 +345,13 @@
 
         #transcript-input {
             width: 100%;
-            min-height: 170px;
+            min-height: 145px;
             max-height: 360px;
             padding: 12px 14px;
             border: 1.5px solid var(--border-light);
             border-radius: var(--radius-lg);
             font-family: inherit;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             line-height: 1.65;
             color: var(--text-primary);
             background-color: var(--bg-subtle);
@@ -435,7 +366,6 @@
             box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
         }
 
-        /* 音声解析オーバーレイ（STEP 1用） */
         .audio-overlay {
             display: none;
             position: absolute;
@@ -447,8 +377,8 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            padding: 20px;
+            gap: 10px;
+            padding: 16px;
             text-align: center;
         }
 
@@ -464,386 +394,144 @@
             gap: 8px;
         }
 
-        .speaker-hint-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
+        .speaker-hint-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
         .speaker-hint-input {
-            flex: 1 1 180px;
-            padding: 6px 10px;
-            border: 1px solid var(--border-medium);
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-family: inherit;
-            background-color: #ffffff;
-            color: var(--text-primary);
+            flex: 1 1 180px; padding: 6px 10px; border: 1px solid var(--border-medium);
+            border-radius: 6px; font-size: 0.8rem; font-family: inherit;
+            background-color: #ffffff; color: var(--text-primary);
         }
-
-        .speaker-hint-input:focus {
-            outline: none;
-            border-color: var(--accent-primary);
-            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
-        }
+        .speaker-hint-input:focus { outline: none; border-color: var(--accent-primary); box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15); }
 
         .btn-diarize {
-            width: 100%;
-            padding: 7px 12px;
-            border-radius: var(--radius-md);
-            border: none;
+            width: 100%; padding: 7px 12px; border-radius: var(--radius-md); border: none;
             background: linear-gradient(135deg, #14b8a6, #0d9488);
-            color: #ffffff;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            box-shadow: 0 3px 8px rgba(13, 148, 136, 0.25);
-            transition: all 0.15s;
-            font-family: inherit;
+            color: #ffffff; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            box-shadow: 0 3px 8px rgba(13, 148, 136, 0.25); transition: all 0.15s; font-family: inherit;
         }
-        .btn-diarize:hover:not(:disabled) {
-            background: linear-gradient(135deg, #0d9488, #0f766e);
-            transform: translateY(-1px);
-        }
-        .btn-diarize:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
+        .btn-diarize:hover:not(:disabled) { background: linear-gradient(135deg, #0d9488, #0f766e); transform: translateY(-1px); }
+        .btn-diarize:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        /* 複数人一括置換リスト */
-        .replace-section {
-            border-top: 1px dashed var(--border-medium);
-            padding-top: 7px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .replace-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .replace-rows-container {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            max-height: 120px;
-            overflow-y: auto;
-        }
-
-        .replace-pair-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
+        .replace-section { border-top: 1px dashed var(--border-medium); padding-top: 7px; display: flex; flex-direction: column; gap: 6px; }
+        .replace-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .replace-rows-container { display: flex; flex-direction: column; gap: 5px; max-height: 110px; overflow-y: auto; }
+        .replace-pair-row { display: flex; align-items: center; gap: 6px; }
         .replace-pair-row input {
-            flex: 1 1 0;
-            min-width: 65px;
-            padding: 4px 8px;
-            border: 1px solid var(--border-medium);
-            border-radius: 6px;
-            font-size: 0.76rem;
-            font-family: inherit;
-            background-color: #ffffff;
-            color: var(--text-primary);
+            flex: 1 1 0; min-width: 65px; padding: 4px 8px; border: 1px solid var(--border-medium);
+            border-radius: 6px; font-size: 0.76rem; font-family: inherit; background-color: #ffffff; color: var(--text-primary);
         }
+        .replace-pair-row input:focus { outline: none; border-color: var(--accent-primary); }
 
-        .replace-pair-row input:focus {
-            outline: none;
-            border-color: var(--accent-primary);
-        }
+        .btn-remove-row { background: none; border: 1px solid transparent; color: var(--text-muted); font-size: 0.85rem; font-weight: 700; cursor: pointer; padding: 2px 6px; border-radius: 4px; line-height: 1; }
+        .btn-remove-row:hover { color: #ef4444; background-color: #fee2e2; }
 
-        .btn-remove-row {
-            background: none;
-            border: 1px solid transparent;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            font-weight: 700;
-            cursor: pointer;
-            padding: 2px 6px;
-            border-radius: 4px;
-            line-height: 1;
-        }
-        .btn-remove-row:hover {
-            color: #ef4444;
-            background-color: #fee2e2;
-        }
-
-        .input-footer-hint {
-            margin-top: 6px;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .meta-actions {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            font-weight: 500;
-            flex-wrap: wrap;
-        }
+        .input-footer-hint { margin-top: 6px; font-size: 0.75rem; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .meta-actions { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); font-weight: 500; flex-wrap: wrap; }
 
         .link-btn {
             background: none; border: none; padding: 3px 6px; border-radius: 4px;
             font-size: 0.8rem; font-weight: 700; color: var(--text-secondary);
             cursor: pointer; transition: all 0.2s; font-family: inherit;
         }
-
         .link-btn:hover { background-color: var(--bg-subtle); color: var(--accent-primary); }
 
         .btn-sub {
-            padding: 4px 9px;
-            border-radius: 6px;
-            font-size: 0.76rem;
-            font-weight: 700;
-            border: 1px solid var(--border-medium);
-            background-color: #ffffff;
-            color: var(--text-secondary);
-            cursor: pointer;
-            font-family: inherit;
-            transition: all 0.15s;
+            padding: 4px 9px; border-radius: 6px; font-size: 0.76rem; font-weight: 700;
+            border: 1px solid var(--border-medium); background-color: #ffffff;
+            color: var(--text-secondary); cursor: pointer; font-family: inherit; transition: all 0.15s;
         }
-        .btn-sub:hover:not(:disabled) {
-            background-color: var(--accent-soft);
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-        }
+        .btn-sub:hover:not(:disabled) { background-color: var(--accent-soft); border-color: var(--accent-primary); color: var(--accent-primary); }
 
-        .sample-select-group {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
+        .sample-select-group { display: inline-flex; align-items: center; gap: 4px; }
         .sample-select {
-            padding: 4px 6px;
-            border-radius: 6px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            border: 1px solid var(--border-medium);
-            background-color: #ffffff;
-            color: var(--text-primary);
-            font-family: inherit;
-            cursor: pointer;
+            padding: 4px 6px; border-radius: 6px; font-size: 0.75rem; font-weight: 700;
+            border: 1px solid var(--border-medium); background-color: #ffffff;
+            color: var(--text-primary); font-family: inherit; cursor: pointer;
         }
-        .sample-select:focus {
-            outline: none;
-            border-color: var(--accent-primary);
-        }
+        .sample-select:focus { outline: none; border-color: var(--accent-primary); }
 
-        /* コンパクト化された STEP 2 設定ブロック */
+        /* STEP 2 設定ブロック */
         .setting-block { margin-bottom: 10px; }
         .setting-block:last-of-type { margin-bottom: 10px; }
-
-        .setting-label-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 5px;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
+        .setting-label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; gap: 8px; flex-wrap: wrap; }
         .setting-label { font-size: 0.82rem; font-weight: 700; color: var(--text-primary); }
-
-        .preset-bar {
-            display: flex;
-            gap: 5px;
-            flex-wrap: wrap;
-            align-items: center;
-            margin-bottom: 8px;
-        }
+        .preset-bar { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
 
         .preset-btn {
-            padding: 4px 10px;
-            border-radius: 14px;
-            border: 1px solid var(--border-medium);
-            background-color: #ffffff;
-            color: var(--text-secondary);
-            font-size: 0.74rem;
-            font-weight: 700;
-            cursor: pointer;
-            font-family: inherit;
-            transition: all 0.15s;
+            padding: 4px 10px; border-radius: 14px; border: 1px solid var(--border-medium);
+            background-color: #ffffff; color: var(--text-secondary); font-size: 0.74rem;
+            font-weight: 700; cursor: pointer; font-family: inherit; transition: all 0.15s;
         }
-        .preset-btn:hover {
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-            background-color: var(--accent-soft);
-        }
-        .preset-btn.active {
-            border-color: var(--accent-primary);
-            color: #ffffff;
-            background-color: var(--accent-primary);
-            box-shadow: 0 2px 6px rgba(59, 130, 246, 0.25);
-        }
+        .preset-btn:hover { border-color: var(--accent-primary); color: var(--accent-primary); background-color: var(--accent-soft); }
+        .preset-btn.active { border-color: var(--accent-primary); color: #ffffff; background-color: var(--accent-primary); box-shadow: 0 2px 6px rgba(59, 130, 246, 0.25); }
 
         .options-grid { display: flex; flex-wrap: wrap; gap: 5px; }
-
         .chip-item input[type="checkbox"] { display: none; }
-
         .chip-item label {
-            display: inline-flex; align-items: center; gap: 5px;
-            padding: 3px 9px; background-color: var(--bg-surface);
-            border: 1.5px solid var(--border-light); border-radius: 16px;
-            font-size: 0.77rem; font-weight: 600; color: var(--text-secondary);
+            display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
+            background-color: var(--bg-surface); border: 1.5px solid var(--border-light);
+            border-radius: 16px; font-size: 0.77rem; font-weight: 600; color: var(--text-secondary);
             cursor: pointer; transition: all 0.15s ease; user-select: none;
         }
-
         .chip-item label:hover { border-color: var(--border-medium); background-color: var(--bg-subtle); }
-
-        .chip-item input[type="checkbox"]:checked + label {
-            background-color: var(--accent-soft); border-color: var(--accent-primary);
-            color: var(--accent-primary); font-weight: 700;
-        }
+        .chip-item input[type="checkbox"]:checked + label { background-color: var(--accent-soft); border-color: var(--accent-primary); color: var(--accent-primary); font-weight: 700; }
 
         .chip-check {
-            width: 13px; height: 13px; border: 1.5px solid var(--border-medium);
-            border-radius: 3px; display: inline-flex; align-items: center; justify-content: center;
-            background-color: #ffffff; transition: all 0.15s;
+            width: 13px; height: 13px; border: 1.5px solid var(--border-medium); border-radius: 3px;
+            display: inline-flex; align-items: center; justify-content: center; background-color: #ffffff; transition: all 0.15s;
         }
+        .chip-item input[type="checkbox"]:checked + label .chip-check { background-color: var(--accent-primary); border-color: var(--accent-primary); }
 
-        .chip-item input[type="checkbox"]:checked + label .chip-check {
-            background-color: var(--accent-primary); border-color: var(--accent-primary);
-        }
-
-        .custom-item-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex: 1 1 180px;
-        }
-
+        .custom-item-wrapper { display: flex; align-items: center; gap: 6px; flex: 1 1 180px; }
         .chip-item.custom-chip { flex-shrink: 0; }
-
         .custom-item-input {
-            flex-grow: 1;
-            min-width: 110px;
-            padding: 3px 9px;
-            border: 1.5px solid var(--border-light);
-            border-radius: 16px;
-            font-size: 0.77rem;
-            font-family: inherit;
-            transition: all 0.15s ease;
-            background-color: var(--bg-surface);
+            flex-grow: 1; min-width: 110px; padding: 3px 9px; border: 1.5px solid var(--border-light);
+            border-radius: 16px; font-size: 0.77rem; font-family: inherit; transition: all 0.15s ease; background-color: var(--bg-surface);
         }
+        .custom-item-input:focus { outline: none; border-color: var(--accent-primary); box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15); }
+        .custom-item-input:disabled { background-color: var(--bg-subtle); color: var(--text-muted); cursor: not-allowed; }
 
-        .custom-item-input:focus {
-            outline: none;
-            border-color: var(--accent-primary);
-            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
-        }
-
-        .custom-item-input:disabled {
-            background-color: var(--bg-subtle);
-            color: var(--text-muted);
-            cursor: not-allowed;
-        }
-
-        .step2-compact-row {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-
-        .volume-level-badge {
-            font-size: 0.72rem; font-weight: 700; color: var(--accent-primary);
-            background-color: var(--accent-soft); padding: 2px 8px; border-radius: 10px;
-        }
+        .step2-compact-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px; }
+        .volume-level-badge { font-size: 0.72rem; font-weight: 700; color: var(--accent-primary); background-color: var(--accent-soft); padding: 2px 8px; border-radius: 10px; }
 
         .volume-bar-container {
-            display: flex; width: 100%; height: 28px;
-            border: 1.5px solid var(--border-light); border-radius: var(--radius-md);
-            overflow: hidden; background-color: var(--bg-subtle); user-select: none;
+            display: flex; width: 100%; height: 28px; border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-md); overflow: hidden; background-color: var(--bg-subtle); user-select: none;
         }
-
         .volume-segment {
-            flex: 1; display: flex; align-items: center; justify-content: center;
-            font-size: 0.75rem; font-weight: 700; color: var(--text-secondary);
-            border-right: 1px solid var(--border-light); cursor: pointer;
-            transition: all 0.15s;
+            flex: 1; display: flex; align-items: center; justify-content: center; font-size: 0.75rem;
+            font-weight: 700; color: var(--text-secondary); border-right: 1px solid var(--border-light); cursor: pointer; transition: all 0.15s;
         }
-
         .volume-segment:last-child { border-right: none; }
         .volume-segment:hover { background-color: #e2e8f0; }
-
-        .volume-segment.active {
-            background-color: var(--accent-primary); color: #ffffff;
-            border-right-color: rgba(255, 255, 255, 0.2);
-        }
+        .volume-segment.active { background-color: var(--accent-primary); color: #ffffff; border-right-color: rgba(255, 255, 255, 0.2); }
 
         .lang-select {
-            width: 100%;
-            height: 30px;
-            padding: 0 10px;
-            border: 1.5px solid var(--border-light);
-            border-radius: var(--radius-md);
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            background-color: var(--bg-surface);
-            font-family: inherit;
-            cursor: pointer;
+            width: 100%; height: 30px; padding: 0 10px; border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-md); font-size: 0.78rem; font-weight: 700;
+            color: var(--text-primary); background-color: var(--bg-surface); font-family: inherit; cursor: pointer;
         }
-
-        .lang-select:focus {
-            outline: none;
-            border-color: var(--accent-primary);
-        }
+        .lang-select:focus { outline: none; border-color: var(--accent-primary); }
 
         .highlight-presets { display: flex; flex-wrap: wrap; gap: 5px; }
-
         .preset-radio input[type="radio"] { display: none; }
-
         .preset-radio label {
-            display: inline-flex; align-items: center; gap: 4px;
-            padding: 4px 8px; border: 1.5px solid var(--border-light);
-            border-radius: var(--radius-md); background-color: var(--bg-surface);
-            font-size: 0.75rem; color: var(--text-secondary); cursor: pointer;
-            transition: all 0.15s; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px;
+            border: 1.5px solid var(--border-light); border-radius: var(--radius-md);
+            background-color: var(--bg-surface); font-size: 0.75rem; color: var(--text-secondary);
+            cursor: pointer; transition: all 0.15s; font-weight: 600;
         }
-
-        .preset-radio input[type="radio"]:checked + label {
-            border-color: var(--accent-primary); background-color: var(--accent-soft);
-            color: var(--accent-primary); font-weight: 700;
-        }
+        .preset-radio input[type="radio"]:checked + label { border-color: var(--accent-primary); background-color: var(--accent-soft); color: var(--accent-primary); font-weight: 700; }
 
         .btn-primary {
-            width: 100%; padding: 11px 16px;
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            color: #ffffff; border: none; border-radius: var(--radius-lg);
-            font-size: 0.94rem; font-weight: 700; cursor: pointer;
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            transition: all 0.2s; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+            width: 100%; padding: 11px 16px; background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff; border: none; border-radius: var(--radius-lg); font-size: 0.94rem;
+            font-weight: 700; cursor: pointer; display: inline-flex; align-items: center;
+            justify-content: center; gap: 8px; transition: all 0.2s; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
         }
-
-        .btn-primary:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.36);
-            background: linear-gradient(135deg, #3b82f6, #2563eb);
-        }
-
-        .btn-primary:disabled {
-            background: var(--border-medium); color: var(--bg-surface);
-            cursor: not-allowed; box-shadow: none; transform: none;
-        }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.36); background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .btn-primary:disabled { background: var(--border-medium); color: var(--bg-surface); cursor: not-allowed; box-shadow: none; transform: none; }
 
         .btn-sm {
             padding: 5px 10px; border-radius: var(--radius-md); font-size: 0.78rem;
@@ -852,71 +540,44 @@
             display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s;
             box-shadow: var(--shadow-sm); font-family: inherit;
         }
-
         .btn-sm:hover:not(:disabled) { background-color: var(--bg-subtle); transform: translateY(-1px); }
         .btn-sm:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
-        .btn-sm-accent {
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-hover));
-            border-color: transparent; color: #ffffff;
-        }
+        .btn-sm-accent { background: linear-gradient(135deg, var(--accent-primary), var(--accent-hover)); border-color: transparent; color: #ffffff; }
         .btn-sm-accent:hover:not(:disabled) { background: linear-gradient(135deg, var(--accent-hover), #1d4ed8); color:#fff; }
 
-        /* ---------------- ツールバー（選択即適用 ＋ 選択＋Enter両対応） ---------------- */
+        /* ---------------- ツールバー ---------------- */
         .format-toolbar {
-            padding: 8px 18px; background-color: #f8fafc;
-            border-bottom: 1px solid var(--border-light);
+            padding: 8px 18px; background-color: #f8fafc; border-bottom: 1px solid var(--border-light);
             display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
         }
-
         .toolbar-group { display: flex; align-items: center; gap: 5px; }
         .toolbar-divider { width: 1.5px; height: 20px; background-color: var(--border-light); border-radius: 2px;}
         .toolbar-caption { font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); margin-right: 2px; }
 
         .enter-mode-hint {
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--accent-primary);
-            background-color: var(--accent-soft);
-            border: 1.5px solid #bfdbfe;
-            padding: 3px 10px;
-            border-radius: 10px;
-            margin-left: auto;
-            transition: all 0.15s ease;
+            font-size: 0.75rem; font-weight: 700; color: var(--accent-primary);
+            background-color: var(--accent-soft); border: 1.5px solid #bfdbfe;
+            padding: 3px 10px; border-radius: 10px; margin-left: auto; transition: all 0.15s ease;
         }
 
         .tool-btn {
-            min-width: 30px; height: 30px; padding: 0 7px;
-            border: 1px solid transparent; border-radius: 6px; background-color: transparent;
-            color: var(--text-primary); font-size: 0.88rem; font-weight: 700;
-            cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-            transition: all 0.15s; font-family: inherit;
+            min-width: 30px; height: 30px; padding: 0 7px; border: 1px solid transparent;
+            border-radius: 6px; background-color: transparent; color: var(--text-primary);
+            font-size: 0.88rem; font-weight: 700; cursor: pointer; display: inline-flex;
+            align-items: center; justify-content: center; transition: all 0.15s; font-family: inherit;
         }
         .tool-btn:hover { background-color: #e2e8f0; color: var(--accent-primary); }
-        .tool-btn.armed {
-            background-color: var(--accent-soft);
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-        }
-
-        .tool-btn.eraser {
-            background-color: #fee2e2; color: #ef4444; border: 1px solid #fca5a5;
-        }
-        .tool-btn.eraser:hover {
-            background-color: #fca5a5; color: #b91c1c;
-        }
+        .tool-btn.armed { background-color: var(--accent-soft); border-color: var(--accent-primary); color: var(--accent-primary); }
+        .tool-btn.eraser { background-color: #fee2e2; color: #ef4444; border: 1px solid #fca5a5; }
+        .tool-btn.eraser:hover { background-color: #fca5a5; color: #b91c1c; }
 
         .color-swatch {
-            width: 22px; height: 22px; border-radius: 50%;
-            border: 2px solid #ffffff; cursor: pointer; padding: 0;
-            transition: all 0.15s; box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+            width: 22px; height: 22px; border-radius: 50%; border: 2px solid #ffffff;
+            cursor: pointer; padding: 0; transition: all 0.15s; box-shadow: 0 1px 4px rgba(0,0,0,0.15);
         }
         .color-swatch:hover { transform: scale(1.12); }
-        .color-swatch.armed {
-            outline: 2.5px solid var(--accent-primary);
-            outline-offset: 2px;
-            transform: scale(1.15);
-        }
+        .color-swatch.armed { outline: 2.5px solid var(--accent-primary); outline-offset: 2px; transform: scale(1.15); }
 
         .marker-swatch {
             padding: 3px 9px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;
@@ -924,132 +585,43 @@
             transition: all 0.15s; box-shadow: 0 1px 3px rgba(0,0,0,0.06); font-family: inherit;
         }
         .marker-swatch:hover { transform: translateY(-1px); }
-        .marker-swatch.armed {
-            border-color: var(--accent-primary);
-            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
-            transform: translateY(-1px);
-        }
+        .marker-swatch.armed { border-color: var(--accent-primary); box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25); transform: translateY(-1px); }
 
-        /* ---------------- ワンクリック再調整 ＋ カスタムスクリプト ＋ 元に戻す ---------------- */
         .refine-bar {
-            padding: 8px 18px;
-            background-color: #f1f5f9;
-            border-bottom: 1px solid var(--border-light);
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+            padding: 8px 18px; background-color: #f1f5f9; border-bottom: 1px solid var(--border-light);
+            display: flex; flex-direction: column; gap: 8px;
         }
-
-        .refine-top-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .refine-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 6px;
-        }
+        .refine-top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+        .refine-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
         .refine-btn {
-            padding: 4px 10px;
-            border-radius: 14px;
-            border: 1px solid var(--border-medium);
-            background-color: #ffffff;
-            color: var(--text-primary);
-            font-size: 0.76rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.15s;
-            font-family: inherit;
+            padding: 4px 10px; border-radius: 14px; border: 1px solid var(--border-medium);
+            background-color: #ffffff; color: var(--text-primary); font-size: 0.76rem;
+            font-weight: 700; cursor: pointer; transition: all 0.15s; font-family: inherit;
         }
+        .refine-btn:hover:not(:disabled) { border-color: var(--accent-primary); color: var(--accent-primary); background-color: var(--accent-soft); }
+        .refine-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .refine-btn.undo-btn { background-color: #fef3c7; border-color: #f59e0b; color: #92400e; }
+        .refine-btn.undo-btn:hover:not(:disabled) { background-color: #fde68a; }
 
-        .refine-btn:hover:not(:disabled) {
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-            background-color: var(--accent-soft);
-        }
-
-        .refine-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        .refine-btn.undo-btn {
-            background-color: #fef3c7;
-            border-color: #f59e0b;
-            color: #92400e;
-        }
-
-        .refine-btn.undo-btn:hover:not(:disabled) {
-            background-color: #fde68a;
-        }
-
-        .custom-refine-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .custom-refine-select {
-            padding: 4px 8px;
-            border: 1px solid var(--border-medium);
-            border-radius: 8px;
-            font-size: 0.76rem;
-            font-family: inherit;
-            background-color: #ffffff;
-            color: var(--text-primary);
-            max-width: 180px;
-        }
-
-        .custom-refine-input {
-            flex: 1 1 200px;
-            padding: 5px 10px;
-            border: 1px solid var(--border-medium);
-            border-radius: 8px;
-            font-size: 0.78rem;
-            font-family: inherit;
-            background-color: #ffffff;
-            color: var(--text-primary);
-        }
-
-        .custom-refine-input:focus, .custom-refine-select:focus {
-            outline: none;
-            border-color: var(--accent-primary);
-        }
+        .custom-refine-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .custom-refine-select { padding: 4px 8px; border: 1px solid var(--border-medium); border-radius: 8px; font-size: 0.76rem; font-family: inherit; background-color: #ffffff; color: var(--text-primary); max-width: 180px; }
+        .custom-refine-input { flex: 1 1 200px; padding: 5px 10px; border: 1px solid var(--border-medium); border-radius: 8px; font-size: 0.78rem; font-family: inherit; background-color: #ffffff; color: var(--text-primary); }
+        .custom-refine-input:focus, .custom-refine-select:focus { outline: none; border-color: var(--accent-primary); }
 
         .output-wrapper {
-            position: relative;
-            flex: 1 1 auto;
-            display: flex;
-            flex-direction: column;
-            border-radius: 0 0 var(--radius-xl) var(--radius-xl);
-            overflow: hidden;
+            position: relative; flex: 1 1 auto; display: flex; flex-direction: column;
+            border-radius: 0 0 var(--radius-xl) var(--radius-xl); overflow: hidden;
         }
 
         #output-text {
-            flex: 1 1 auto;
-            min-height: 480px;
-            max-height: 760px;
-            padding: 20px 24px 64px 24px;
-            font-size: 0.96rem;
-            line-height: 1.8;
-            color: var(--text-primary);
-            background-color: #ffffff;
-            overflow-y: auto;
-            white-space: pre-wrap;
-            outline: none;
+            flex: 1 1 auto; min-height: 480px; max-height: 760px; padding: 20px 24px 64px 24px;
+            font-size: 0.96rem; line-height: 1.8; color: var(--text-primary);
+            background-color: #ffffff; overflow-y: auto; white-space: pre-wrap; outline: none;
         }
         #output-text:focus { background-color: #fefeff; }
 
-        .placeholder-box {
-            color: var(--text-muted); text-align: center; padding: 100px 20px; font-size: 0.92rem; font-weight: 500;
-        }
+        .placeholder-box { color: var(--text-muted); text-align: center; padding: 100px 20px; font-size: 0.92rem; font-weight: 500; }
 
         .processing-overlay {
             display: none; position: absolute; inset: 0; background: rgba(255, 255, 255, 0.92);
@@ -1066,211 +638,85 @@
 
         .dropdown-menu { position: relative; display: inline-block; }
         .dropdown-content {
-            display: none; position: absolute; right: 0; top: 100%;
-            background-color: var(--bg-surface); min-width: 195px;
-            box-shadow: var(--shadow-floating);
-            border: 1px solid var(--border-light); border-radius: var(--radius-md);
-            z-index: 200; overflow: hidden; margin-top: 6px;
+            display: none; position: absolute; right: 0; top: 100%; background-color: var(--bg-surface);
+            min-width: 195px; box-shadow: var(--shadow-floating); border: 1px solid var(--border-light);
+            border-radius: var(--radius-md); z-index: 200; overflow: hidden; margin-top: 6px;
         }
         .dropdown-menu.show .dropdown-content { display: block; animation: slideDown 0.2s ease; }
 
         .dropdown-item {
-            color: var(--text-primary); padding: 10px 14px; text-decoration: none;
-            display: block; font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: background-color 0.15s;
-            white-space: nowrap;
+            color: var(--text-primary); padding: 10px 14px; text-decoration: none; display: block;
+            font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: background-color 0.15s; white-space: nowrap;
         }
         .dropdown-item:hover { background-color: var(--bg-subtle); color: var(--accent-primary); }
 
-        /* ---------------- 箱なしフローティングAIロボット＆質問ポップアップ ---------------- */
+        /* ---------------- フローティングAIロボット＆質問ポップアップ ---------------- */
         .floating-qa-dock {
-            position: fixed;
-            right: 24px;
-            bottom: 20px;
-            z-index: 1500;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 10px;
-            pointer-events: none;
+            position: fixed; right: 24px; bottom: 20px; z-index: 1500;
+            display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none;
         }
 
         .qa-popover {
-            display: none;
-            width: 370px;
-            max-width: calc(100vw - 32px);
-            background-color: #ffffff;
-            border: 1.5px solid #c4b5fd;
-            border-radius: var(--radius-xl);
-            box-shadow: var(--shadow-floating);
-            padding: 14px 16px;
-            pointer-events: auto;
-            animation: popUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            display: none; width: 370px; max-width: calc(100vw - 32px); background-color: #ffffff;
+            border: 1.5px solid #c4b5fd; border-radius: var(--radius-xl); box-shadow: var(--shadow-floating);
+            padding: 14px 16px; pointer-events: auto; animation: popUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
         }
-
-        .qa-popover.open {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+        .qa-popover.open { display: flex; flex-direction: column; gap: 10px; }
 
         @keyframes popUp {
             from { opacity: 0; transform: translateY(12px) scale(0.96); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        .qa-popover-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .qa-popover-title {
-            font-size: 0.86rem;
-            font-weight: 700;
-            color: #6d28d9;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .qa-close-btn {
-            background: none;
-            border: none;
-            font-size: 1.1rem;
-            line-height: 1;
-            color: var(--text-muted);
-            cursor: pointer;
-            padding: 2px 6px;
-            border-radius: 6px;
-        }
-        .qa-close-btn:hover {
-            background-color: var(--bg-subtle);
-            color: var(--text-primary);
-        }
+        .qa-popover-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .qa-popover-title { font-size: 0.86rem; font-weight: 700; color: #6d28d9; display: flex; align-items: center; gap: 6px; }
+        .qa-close-btn { background: none; border: none; font-size: 1.1rem; line-height: 1; color: var(--text-muted); cursor: pointer; padding: 2px 6px; border-radius: 6px; }
+        .qa-close-btn:hover { background-color: var(--bg-subtle); color: var(--text-primary); }
 
         .qa-input-row { display: flex; gap: 6px; }
-        .qa-input-row input {
-            flex-grow: 1; padding: 8px 12px; border: 1.5px solid var(--border-medium);
-            border-radius: var(--radius-md); font-size: 0.86rem; color: var(--text-primary); transition: all 0.2s;
-            font-family: inherit;
-        }
+        .qa-input-row input { flex-grow: 1; padding: 8px 12px; border: 1.5px solid var(--border-medium); border-radius: var(--radius-md); font-size: 0.86rem; color: var(--text-primary); font-family: inherit; }
         .qa-input-row input:focus { outline: none; border-color: #8b5cf6; box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.14); }
-        .qa-answer-box {
-            display: none; padding: 10px 13px; background-color: var(--bg-subtle);
-            border: 1px solid var(--border-light); border-left: 3.5px solid #8b5cf6;
-            border-radius: var(--radius-md); font-size: 0.84rem; line-height: 1.6; white-space: pre-wrap;
-            max-height: 220px; overflow-y: auto;
-        }
+        .qa-answer-box { display: none; padding: 10px 13px; background-color: var(--bg-subtle); border: 1px solid var(--border-light); border-left: 3.5px solid #8b5cf6; border-radius: var(--radius-md); font-size: 0.84rem; line-height: 1.6; white-space: pre-wrap; max-height: 220px; overflow-y: auto; }
         .qa-answer-label { font-size: 0.74rem; font-weight: 700; color: #6d28d9; margin-bottom: 3px; display: block; }
 
-        .robot-trigger-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            pointer-events: auto;
-        }
-
+        .robot-trigger-row { display: flex; align-items: center; gap: 10px; pointer-events: auto; }
         .robot-trigger-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 9px 16px;
-            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-            color: #ffffff;
-            border: none;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 8px 18px rgba(109, 40, 217, 0.32);
-            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px;
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #ffffff; border: none;
+            border-radius: 999px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+            box-shadow: 0 8px 18px rgba(109, 40, 217, 0.32); transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
-        .robot-trigger-pill:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 22px rgba(109, 40, 217, 0.4);
-        }
-        .robot-trigger-pill:active {
-            transform: translateY(0);
-        }
+        .robot-trigger-pill:hover { transform: translateY(-2px); box-shadow: 0 12px 22px rgba(109, 40, 217, 0.4); }
 
         .bot-tooltip {
-            position: relative;
-            background-color: #ffffff;
-            color: var(--text-primary);
-            padding: 5px 11px;
-            border-radius: 12px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            white-space: nowrap;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-            border: 1.5px solid #8b5cf6;
-            opacity: 0;
-            transition: opacity 0.2s;
-            pointer-events: none;
+            position: relative; background-color: #ffffff; color: var(--text-primary); padding: 5px 11px;
+            border-radius: 12px; font-size: 0.78rem; font-weight: 700; white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12); border: 1.5px solid #8b5cf6;
+            opacity: 0; transition: opacity 0.2s; pointer-events: none;
         }
         .bot-tooltip.show { opacity: 1; }
 
         .ai-bot {
-            position: relative;
-            width: 52px; height: 64px;
-            cursor: pointer; z-index: 20;
+            position: relative; width: 52px; height: 64px; cursor: pointer; z-index: 20;
             transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-            animation: bot-float 3.5s ease-in-out infinite;
-            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.16));
-            user-select: none;
-            flex-shrink: 0;
+            animation: bot-float 3.5s ease-in-out infinite; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.16));
+            user-select: none; flex-shrink: 0;
         }
         .ai-bot:hover { transform: scale(1.07); }
-        .ai-bot:active { transform: scale(0.94); }
-
-        .bot-antenna {
-            width: 3px; height: 11px; background: #94a3b8; margin: 0 auto; position: relative; border-radius: 2px 2px 0 0;
-        }
-        .bot-antenna::before {
-            content: ''; position: absolute; top: -6px; left: -3.5px;
-            width: 10px; height: 10px; background: #f59e0b; border-radius: 50%;
-            box-shadow: 0 0 8px #f59e0b;
-            animation: pulse-glow 2s infinite;
-        }
-        .bot-head {
-            width: 52px; height: 42px;
-            border: 2.5px solid #e2e8f0; border-radius: 18px;
-            position: relative; display: flex; justify-content: center; align-items: center;
-            overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-        }
-        .bot-face {
-            width: 40px; height: 28px; background: #0f172a; border-radius: 12px;
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-            position: relative; border: 1.5px solid #1e293b;
-        }
+        .bot-antenna { width: 3px; height: 11px; background: #94a3b8; margin: 0 auto; position: relative; border-radius: 2px 2px 0 0; }
+        .bot-antenna::before { content: ''; position: absolute; top: -6px; left: -3.5px; width: 10px; height: 10px; background: #f59e0b; border-radius: 50%; box-shadow: 0 0 8px #f59e0b; animation: pulse-glow 2s infinite; }
+        .bot-head { width: 52px; height: 42px; border: 2.5px solid #e2e8f0; border-radius: 18px; position: relative; display: flex; justify-content: center; align-items: center; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%); }
+        .bot-face { width: 40px; height: 28px; background: #0f172a; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; position: relative; border: 1.5px solid #1e293b; }
         .bot-eyes { display: flex; gap: 10px; margin-top: 1px; }
-        .bot-eye {
-            width: 6px; height: 9px; background: #38bdf8; border-radius: 3px;
-            animation: bot-blink 4s infinite; box-shadow: 0 0 5px rgba(56, 189, 248, 0.6);
-        }
+        .bot-eye { width: 6px; height: 9px; background: #38bdf8; border-radius: 3px; animation: bot-blink 4s infinite; box-shadow: 0 0 5px rgba(56, 189, 248, 0.6); }
         .bot-mouth { width: 9px; height: 3px; background: #38bdf8; border-radius: 2px; transition: all 0.3s; }
-
-        .bot-blush {
-            position: absolute; width: 8px; height: 4px; background: #f43f5e;
-            border-radius: 50%; top: 16px; opacity: 0; transition: all 0.3s ease; filter: blur(1px);
-        }
+        .bot-blush { position: absolute; width: 8px; height: 4px; background: #f43f5e; border-radius: 50%; top: 16px; opacity: 0; transition: all 0.3s ease; filter: blur(1px); }
         .bot-blush.left { left: 3px; }
         .bot-blush.right { right: 3px; }
-
-        .ai-bot.happy .bot-eye {
-            height: 4px; background: #fde047; transform: translateY(2px);
-            border-radius: 8px 8px 0 0; animation: none;
-        }
-        .ai-bot.happy .bot-mouth {
-            width: 14px; height: 7px; border-radius: 0 0 9px 9px;
-            background: #fde047;
-        }
+        .ai-bot.happy .bot-eye { height: 4px; background: #fde047; transform: translateY(2px); border-radius: 8px 8px 0 0; animation: none; }
+        .ai-bot.happy .bot-mouth { width: 14px; height: 7px; border-radius: 0 0 9px 9px; background: #fde047; }
         .ai-bot.happy .bot-blush { opacity: 0.85; }
-
-        .ai-bot.thinking .bot-eye {
-            height: 3px; animation: none; background: #f43f5e;
-        }
+        .ai-bot.thinking .bot-eye { height: 3px; animation: none; background: #f43f5e; }
 
         @keyframes bot-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
         @keyframes bot-blink { 0%, 94%, 98% { transform: scaleY(1); } 96%, 99% { transform: scaleY(0.1); } }
@@ -1351,7 +797,7 @@
                 <div class="panel-header">
                     <div class="panel-title-group">
                         <span class="step-badge">STEP 1</span>
-                        <h2 class="panel-title">会議の内容（テキスト・音声対応）</h2>
+                        <h2 class="panel-title">会議の内容（録音・テキスト）</h2>
                     </div>
                     <div class="meta-actions">
                         <span id="char-count">0 文字</span>
@@ -1368,13 +814,38 @@
                     </div>
                 </div>
                 <div class="panel-body">
+                    <!-- サイト内直接録音コントロール（マイク録音 / Web会議システム音声＋マイク同時録音） -->
+                    <div class="recording-bar" id="recording-bar">
+                        <div class="recording-btn-row">
+                            <button type="button" class="btn-rec btn-rec-mic" id="btn-rec-mic" title="PCのマイクから周囲の会議音声を録音します">
+                                <span>🎙️ マイク録音開始</span>
+                            </button>
+                            <button type="button" class="btn-rec btn-rec-web" id="btn-rec-web" title="Zoom / Teams / Meetの画面共有音声とマイク音声を両方クリアに録音します">
+                                <span>💻 Web会議録音（PC音+マイク）</span>
+                            </button>
+                        </div>
+                        <div class="recording-active-panel">
+                            <div class="rec-status-badge">
+                                <span class="rec-pulse-dot"></span>
+                                <span id="rec-mode-label">録音中</span>
+                                <span id="rec-timer" style="font-variant-numeric: tabular-nums;">00:00</span>
+                            </div>
+                            <button type="button" class="btn-rec-stop" id="btn-rec-stop">
+                                <span>⏹ 停止して議事録化</span>
+                            </button>
+                        </div>
+                        <div class="rec-hint-text">
+                            ※Web会議録音時は共有選択ダイアログで<strong>「システム音声（タブの音声）を共有」</strong>にチェックを入れてください（32kbps高効率圧縮で約80分まで連続録音可能）。
+                        </div>
+                    </div>
+
                     <div class="textarea-wrapper" id="transcript-dropzone">
                         <div class="audio-overlay" id="audio-processing-overlay">
                             <div class="spinner"></div>
-                            <div id="audio-status-text" style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary);">🎙️ AIが音声を聞き取り、声質から話者を分離しています...</div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">音声の長さによっては数十秒かかる場合があります</div>
+                            <div id="audio-status-text" style="font-size: 0.92rem; font-weight: 700; color: var(--text-primary);">🎙️ AIが音声を聞き取り、声質から話者を分離しています...</div>
+                            <div style="font-size: 0.76rem; color: var(--text-secondary);">停止後は文字起こしから議事録作成まで自動で行います</div>
                         </div>
-                        <textarea id="transcript-input" placeholder="日本語・英語の会議文字起こしやメモを貼り付けるか、&#10;・テキスト（.txt / .vtt / .srt）&#10;・音声ファイル（.mp3 / .m4a / .wav）※声質から話者を自動判別&#10;をドラッグ＆ドロップしてください..."></textarea>
+                        <textarea id="transcript-input" placeholder="上の録音ボタンで会議を直接録音するか、&#10;・会議メモや文字起こしの貼り付け&#10;・テキスト（.txt / .vtt / .srt）や音声（.mp3 / .m4a / .wav）のドラッグ＆ドロップ&#10;にも対応しています..."></textarea>
                     </div>
 
                     <!-- 参加者ヒント ＋ 発話ごとのAI自動話者分離 ＋ 複数人一括置換 -->
@@ -1412,7 +883,7 @@
                     </div>
 
                     <div class="input-footer-hint">
-                        <span>対応：.txt / .vtt / .srt / 音声(.mp3 .m4a .wav)</span>
+                        <span>対応：直接録音 / .txt / .vtt / .srt / 音声(.mp3 .m4a .wav)</span>
                         <span id="autosave-status">自動保存：待機中</span>
                     </div>
                 </div>
@@ -1687,14 +1158,22 @@
         const FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
 
         const OUTPUT_PLACEHOLDER_HTML = `<div class="placeholder-box" contenteditable="false">
-            左上の「STEP 1」に会議テキストまたは音声ファイル（.mp3 / .m4a / .wav）を入力し、左下の「STEP 2」で条件を選んで「議事録を作成する」を押してください。<br><br>
-            同じスピーカーで話している場合は、STEP 1の「参加者ヒント」を入力して<strong>「🤖 発話ごとにAI話者分離」</strong>を押すと発言者ごとに自動で分けられます。
+            左上の「STEP 1」の<strong>🎙️ 録音ボタン</strong>で会議を直接録音して停止すると、文字起こしから議事録作成まで自動で完了します。<br><br>
+            テキスト貼り付けや音声ファイル（.mp3 / .m4a / .wav）のドラッグ＆ドロップにもそのまま対応しています。
         </div>`;
 
         let selectedVolume = 5;
         let armedStyle = null;
         let undoStack = [];
         let activePresetName = null;
+
+        // 録音用ステート
+        let activeMediaRecorder = null;
+        let activeRecordedChunks = [];
+        let activeStreamsToStop = [];
+        let activeAudioContext = null;
+        let recTimerInterval = null;
+        let recSecondsElapsed = 0;
 
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('output-text').innerHTML = OUTPUT_PLACEHOLDER_HTML;
@@ -1708,6 +1187,7 @@
                 document.getElementById('api-drawer').classList.add('open');
             }
 
+            initLiveRecording();
             initVolumeBar();
             initAIRobot();
             initFileImport();
@@ -1719,6 +1199,11 @@
             restoreAutosave();
             renderHistoryList();
             updateUndoButtonState();
+
+            // 初期状態で「定例会議（簡潔）」プリセットを選択（録音後すぐ自動生成できるようにするため）
+            if (document.querySelectorAll('#options-container input[type="checkbox"]:checked').length === 0) {
+                document.querySelector('.preset-btn[data-preset="regular"]')?.click();
+            }
 
             document.getElementById('api-toggle-btn').addEventListener('click', () => {
                 document.getElementById('history-drawer').classList.remove('open');
@@ -1835,9 +1320,250 @@
             });
 
             setTimeout(() => {
-                showBotTooltip("こんにちは！音声読込や話者分離もできるよ！");
+                showBotTooltip("こんにちは！直接録音してすぐ議事録にできるよ！");
             }, 900);
         });
+
+        // ---------------- サイト内直接録音（マイク単体 ＆ Web会議システム音声＋マイク合成） ----------------
+        function initLiveRecording() {
+            const btnMic = document.getElementById('btn-rec-mic');
+            const btnWeb = document.getElementById('btn-rec-web');
+            const btnStop = document.getElementById('btn-rec-stop');
+
+            btnMic.addEventListener('click', () => startRecording('mic'));
+            btnWeb.addEventListener('click', () => startRecording('web'));
+            btnStop.addEventListener('click', stopRecordingAndGenerate);
+        }
+
+        async function startRecording(mode) {
+            const apiKey = getApiKey();
+            if (!apiKey) {
+                document.getElementById('api-drawer').classList.add('open');
+                document.getElementById('api-key-input').focus();
+                return showToast("録音後の文字起こしのため、先にGemini APIキーを設定してください。");
+            }
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                return showToast("このブラウザまたは接続環境（file://等）では録音APIが利用できません。https:// または localhost で開いてください。");
+            }
+
+            try {
+                let recordStream = null;
+                activeStreamsToStop = [];
+
+                if (mode === 'mic') {
+                    const micStream = await navigator.mediaDevices.getUserMedia({
+                        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+                    });
+                    activeStreamsToStop.push(micStream);
+                    recordStream = micStream;
+                    document.getElementById('rec-mode-label').innerText = '🎙️ マイク録音中';
+                } else {
+                    // Web会議モード：画面/タブのシステム音声(getDisplayMedia) ＋ 自分のマイク音声(getUserMedia) を合成
+                    const displayStream = await navigator.mediaDevices.getDisplayMedia({
+                        video: true,
+                        audio: true
+                    });
+                    activeStreamsToStop.push(displayStream);
+
+                    const sysAudioTracks = displayStream.getAudioTracks();
+                    if (sysAudioTracks.length === 0) {
+                        cleanupMediaStreams();
+                        return showToast("PCの音声が共有されませんでした。ダイアログで「音声を共有」をオンにしてやり直してください。");
+                    }
+
+                    // 映像トラックは録音に不要なので即停止（画面共有の負荷を軽減）
+                    displayStream.getVideoTracks().forEach(track => track.stop());
+
+                    let micStream = null;
+                    try {
+                        micStream = await navigator.mediaDevices.getUserMedia({
+                            audio: { echoCancellation: true, noiseSuppression: true }
+                        });
+                        activeStreamsToStop.push(micStream);
+                    } catch (micErr) {
+                        showToast("マイク取得をスキップし、PCの会議音声のみで録音します。");
+                    }
+
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    activeAudioContext = new AudioCtx();
+                    const destination = activeAudioContext.createMediaStreamDestination();
+
+                    const sysSource = activeAudioContext.createMediaStreamSource(new MediaStream([sysAudioTracks[0]]));
+                    sysSource.connect(destination);
+
+                    if (micStream && micStream.getAudioTracks().length > 0) {
+                        const micSource = activeAudioContext.createMediaStreamSource(micStream);
+                        micSource.connect(destination);
+                    }
+
+                    recordStream = destination.stream;
+                    document.getElementById('rec-mode-label').innerText = '💻 Web会議録音中（PC音+マイク）';
+
+                    // ブラウザ側の「共有停止」ボタンが押された場合も自動停止して議事録化へ進める
+                    sysAudioTracks[0].addEventListener('ended', () => {
+                        if (activeMediaRecorder && activeMediaRecorder.state !== 'inactive') {
+                            stopRecordingAndGenerate();
+                        }
+                    });
+                }
+
+                // 長時間会議でも20MB以内に収まるよう低ビットレート(32kbps)の音声フォーマットを選択
+                const preferredMime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg']
+                    .find(type => window.MediaRecorder && MediaRecorder.isTypeSupported(type)) || '';
+
+                const recorderOptions = preferredMime
+                    ? { mimeType: preferredMime, audioBitsPerSecond: 32000 }
+                    : { audioBitsPerSecond: 32000 };
+
+                activeRecordedChunks = [];
+                activeMediaRecorder = new MediaRecorder(recordStream, recorderOptions);
+
+                activeMediaRecorder.ondataavailable = (event) => {
+                    if (event.data && event.data.size > 0) {
+                        activeRecordedChunks.push(event.data);
+                    }
+                };
+
+                activeMediaRecorder.onstop = async () => {
+                    const mimeType = activeMediaRecorder.mimeType || 'audio/webm';
+                    const audioBlob = new Blob(activeRecordedChunks, { type: mimeType });
+                    cleanupMediaStreams();
+
+                    if (audioBlob.size < 1000) {
+                        return showToast("録音データが短すぎるため処理を中断しました。");
+                    }
+                    await processRecordedBlobToMinutes(audioBlob, mimeType);
+                };
+
+                activeMediaRecorder.start(1000);
+                startRecTimer();
+                document.getElementById('recording-bar').classList.add('is-recording');
+                showBotTooltip("録音スタート！終わったら「停止して議事録化」を押してね", 4000);
+            } catch (err) {
+                cleanupMediaStreams();
+                if (err.name === 'NotAllowedError') {
+                    showToast("録音または画面音声共有がキャンセルされました。");
+                } else {
+                    showToast("録音開始エラー：" + (err.message || "マイクにアクセスできませんでした"));
+                }
+            }
+        }
+
+        function stopRecordingAndGenerate() {
+            stopRecTimer();
+            document.getElementById('recording-bar').classList.remove('is-recording');
+            if (activeMediaRecorder && activeMediaRecorder.state !== 'inactive') {
+                activeMediaRecorder.stop();
+            } else {
+                cleanupMediaStreams();
+            }
+        }
+
+        function cleanupMediaStreams() {
+            activeStreamsToStop.forEach(stream => {
+                stream.getTracks().forEach(track => track.stop());
+            });
+            activeStreamsToStop = [];
+            if (activeAudioContext) {
+                activeAudioContext.close().catch(() => {});
+                activeAudioContext = null;
+            }
+        }
+
+        function startRecTimer() {
+            recSecondsElapsed = 0;
+            updateRecTimerText();
+            clearInterval(recTimerInterval);
+            recTimerInterval = setInterval(() => {
+                recSecondsElapsed += 1;
+                updateRecTimerText();
+            }, 1000);
+        }
+
+        function stopRecTimer() {
+            clearInterval(recTimerInterval);
+            recTimerInterval = null;
+        }
+
+        function updateRecTimerText() {
+            const mins = Math.floor(recSecondsElapsed / 60).toString().padStart(2, '0');
+            const secs = (recSecondsElapsed % 60).toString().padStart(2, '0');
+            document.getElementById('rec-timer').innerText = `${mins}:${secs}`;
+        }
+
+        async function processRecordedBlobToMinutes(audioBlob, mimeType) {
+            const apiKey = getApiKey();
+            if (!apiKey) return showToast("APIキーが未設定です。");
+
+            if (audioBlob.size > 20 * 1024 * 1024) {
+                return showToast("録音データが20MBを超えました。音声ファイルを分割して読み込んでください。");
+            }
+
+            const overlay = document.getElementById('audio-processing-overlay');
+            const statusText = document.getElementById('audio-status-text');
+            const bot = document.getElementById('ai-bot');
+
+            statusText.innerText = '🎙️ 録音音声を文字起こし＆話者分離しています...';
+            overlay.style.display = 'flex';
+            bot.classList.add('thinking');
+            showBotTooltip("録音データを解析中...", 5000);
+
+            try {
+                const base64Data = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(String(reader.result || '').split(',')[1] || '');
+                    reader.onerror = reject;
+                    reader.readAsDataURL(audioBlob);
+                });
+
+                const cleanMime = mimeType.split(';')[0] || 'audio/webm';
+                const participantsHint = document.getElementById('participants-hint').value.trim();
+
+                const hintInstruction = participantsHint
+                    ? `【参加者ヒント】${participantsHint}\n※声のトーンや会話内の呼びかけから、可能な限り上記の参加者名を当てはめてください。`
+                    : `※声質（声の高さ・トーン・話し方）と会話内の呼びかけから話者を聞き分け、「話者A（進行）」「話者B」または実名で区別してください。`;
+
+                const audioPrompt = `この会議録音データを正確に文字起こししてください。
+複数人が話している場合は、**声質の違いと会話の文脈から発言者を一人ひとり分離**して出力してください。
+
+${hintInstruction}
+
+【出力ルール】
+・発言ごとに改行し、「発言者名：発言内容」の形式で記述してください。
+・相槌や言い淀みは読みやすく整えつつ、発言の要旨や数値・固有名詞は漏らさず記録してください。
+・前置きや解説は不要です。文字起こし本文のみを出力してください。`;
+
+                const contents = [
+                    { text: audioPrompt },
+                    { inlineData: { mimeType: cleanMime, data: base64Data } }
+                ];
+
+                const transcribedText = await callGeminiWithFallback(apiKey, contents, () => {
+                    statusText.innerText = '予備モデルで録音音声を再解析中...';
+                });
+
+                const textarea = document.getElementById('transcript-input');
+                textarea.value = transcribedText.trim();
+                updateCharCount();
+                saveAutosave();
+
+                overlay.style.display = 'none';
+                showToast("文字起こし完了！続けて議事録を自動作成します...");
+
+                // STEP 2の項目が1つも選ばれていない場合は標準プリセットを自動適用
+                if (document.querySelectorAll('#options-container input[type="checkbox"]:checked').length === 0) {
+                    document.querySelector('.preset-btn[data-preset="regular"]')?.click();
+                }
+
+                // そのまま即座に議事録生成を実行
+                await generateMinutes();
+            } catch (err) {
+                overlay.style.display = 'none';
+                bot.classList.remove('thinking');
+                showToast("録音解析エラー：" + (err.message || "文字起こしに失敗しました"));
+            }
+        }
 
         function updateCharCount() {
             const len = document.getElementById('transcript-input').value.length;
@@ -1865,9 +1591,7 @@
                     <button type="button" class="btn-remove-row" title="この行を削除">×</button>
                 `;
                 row.querySelector('.btn-remove-row').addEventListener('click', () => {
-                    if (container.children.length > 1) {
-                        row.remove();
-                    }
+                    if (container.children.length > 1) row.remove();
                 });
                 return row;
             };
@@ -1875,9 +1599,7 @@
             container.querySelectorAll('.btn-remove-row').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     const row = e.target.closest('.replace-pair-row');
-                    if (row && container.children.length > 1) {
-                        row.remove();
-                    }
+                    if (row && container.children.length > 1) row.remove();
                 });
             });
 
@@ -1897,30 +1619,22 @@
                 container.querySelectorAll('.replace-pair-row').forEach(row => {
                     const fromStr = row.querySelector('.replace-from-input').value;
                     const toStr = row.querySelector('.replace-to-input').value;
-                    if (fromStr) {
-                        pairs.push({ fromStr, toStr });
-                    }
+                    if (fromStr) pairs.push({ fromStr, toStr });
                 });
 
-                if (pairs.length === 0) {
-                    return showToast("置換前の文字を1つ以上入力してください。");
-                }
+                if (pairs.length === 0) return showToast("置換前の文字を1つ以上入力してください。");
 
-                // 長い文字列から順に置換して部分一致の衝突を防ぐ
                 const sortedPairs = [...pairs].sort((a, b) => b.fromStr.length - a.fromStr.length);
                 let totalCount = 0;
 
                 sortedPairs.forEach(({ fromStr, toStr }) => {
                     if (text.includes(fromStr)) {
-                        const count = text.split(fromStr).length - 1;
-                        totalCount += count;
+                        totalCount += text.split(fromStr).length - 1;
                         text = text.split(fromStr).join(toStr);
                     }
                 });
 
-                if (totalCount === 0) {
-                    return showToast("該当する文字は見つかりませんでした。");
-                }
+                if (totalCount === 0) return showToast("該当する文字は見つかりませんでした。");
 
                 textarea.value = text;
                 updateCharCount();
@@ -2073,7 +1787,6 @@ Alice: Great, so December 11 remains our target launch date. Let's reconvene on 
                 btn.addEventListener('click', () => {
                     const presetKey = btn.dataset.preset;
 
-                    // すでに選択中のプリセットを再クリックした場合は解除
                     if (activePresetName === presetKey) {
                         clearActivePreset();
                         toggleAllOptions(false);
@@ -2243,9 +1956,7 @@ Alice: Great, so December 11 remains our target launch date. Let's reconvene on 
         }
 
         function undoRefineMinutes() {
-            if (undoStack.length === 0) {
-                return showToast("戻せる前の文章がありません。");
-            }
+            if (undoStack.length === 0) return showToast("戻せる前の文章がありません。");
             const previousHtml = undoStack.pop();
             const outputEl = document.getElementById('output-text');
             outputEl.innerHTML = previousHtml;
@@ -2291,9 +2002,7 @@ Alice: Great, so December 11 remains our target launch date. Let's reconvene on 
 
             selectEl.addEventListener('change', () => {
                 const idx = parseInt(selectEl.value, 10);
-                if (!Number.isNaN(idx) && scripts[idx]) {
-                    inputEl.value = scripts[idx].prompt;
-                }
+                if (!Number.isNaN(idx) && scripts[idx]) inputEl.value = scripts[idx].prompt;
             });
 
             saveBtn.addEventListener('click', () => {
@@ -2302,9 +2011,7 @@ Alice: Great, so December 11 remains our target launch date. Let's reconvene on 
                 const name = promptText.slice(0, 16) + (promptText.length > 16 ? '…' : '');
                 scripts.unshift({ name, prompt: promptText });
                 scripts = scripts.slice(0, 20);
-                try {
-                    localStorage.setItem(SCRIPTS_KEY, JSON.stringify(scripts));
-                } catch (e) {}
+                try { localStorage.setItem(SCRIPTS_KEY, JSON.stringify(scripts)); } catch (e) {}
                 renderSelect();
                 showToast("カスタムスクリプトを保存しました！");
             });
@@ -2340,12 +2047,8 @@ Alice: Great, so December 11 remains our target launch date. Let's reconvene on 
                     document.getElementById('transcript-input').value = data.transcript;
                     updateCharCount();
                 }
-                if (data.participantsHint) {
-                    document.getElementById('participants-hint').value = data.participantsHint;
-                }
-                if (data.outputHtml && data.outputHtml.trim()) {
-                    document.getElementById('output-text').innerHTML = data.outputHtml;
-                }
+                if (data.participantsHint) document.getElementById('participants-hint').value = data.participantsHint;
+                if (data.outputHtml && data.outputHtml.trim()) document.getElementById('output-text').innerHTML = data.outputHtml;
                 if (data.transcript || data.outputHtml) {
                     document.getElementById('autosave-status').innerText = '前回の内容を復元しました';
                 }
@@ -2373,11 +2076,7 @@ Alice: Great, so December 11 remains our target launch date. Let's reconvene on 
         function renderHistoryList() {
             const listEl = document.getElementById('history-list');
             let items = [];
-            try {
-                items = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
-            } catch (e) {
-                items = [];
-            }
+            try { items = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch (e) { items = []; }
             document.getElementById('history-count-badge').innerText = `(${items.length})`;
 
             if (!items.length) {
@@ -2387,9 +2086,7 @@ Alice: Great, so December 11 remains our target launch date. Let's reconvene on 
 
             listEl.innerHTML = items.map(item => `
                 <div class="history-card" data-id="${escapeHtml(item.id)}">
-                    <div class="history-meta">
-                        <span>${escapeHtml(item.label)}</span>
-                    </div>
+                    <div class="history-meta"><span>${escapeHtml(item.label)}</span></div>
                     <div class="history-preview">${escapeHtml(item.preview)}</div>
                     <div class="history-card-actions">
                         <button class="btn-sm" data-action="load" data-id="${escapeHtml(item.id)}">読み込む</button>
@@ -2457,15 +2154,12 @@ Alice: Great, so December 11 remains our target launch date. Let's reconvene on 
 
             dropzone.addEventListener('drop', (e) => {
                 const files = e.dataTransfer && e.dataTransfer.files;
-                if (files && files[0]) {
-                    handleIncomingFile(files[0]);
-                }
+                if (files && files[0]) handleIncomingFile(files[0]);
             });
 
             function handleIncomingFile(file) {
                 const lower = file.name.toLowerCase();
                 const isAudio = file.type.startsWith('audio/') || /\.(mp3|m4a|wav|aac|ogg|flac)$/i.test(lower);
-
                 if (isAudio) {
                     transcribeAudioWithDiarization(file);
                 } else {
@@ -2621,23 +2315,15 @@ ${hintInstruction}
 
             robot.addEventListener('click', openQaPopover);
             triggerBtn.addEventListener('click', openQaPopover);
-            closeBtn.addEventListener('click', () => {
-                popover.classList.remove('open');
-            });
+            closeBtn.addEventListener('click', () => popover.classList.remove('open'));
         }
 
         function showBotTooltip(message, duration = 3000) {
             const tooltip = document.getElementById('bot-tooltip');
             tooltip.innerText = message;
             tooltip.classList.add('show');
-
-            if (window.botTooltipTimer) {
-                clearTimeout(window.botTooltipTimer);
-            }
-
-            window.botTooltipTimer = setTimeout(() => {
-                tooltip.classList.remove('show');
-            }, duration);
+            if (window.botTooltipTimer) clearTimeout(window.botTooltipTimer);
+            window.botTooltipTimer = setTimeout(() => tooltip.classList.remove('show'), duration);
         }
 
         // ---------------- UI ヘルパー ----------------
@@ -2654,7 +2340,6 @@ ${hintInstruction}
             document.querySelectorAll('#options-container input[type="checkbox"]').forEach(cb => {
                 cb.checked = selectAll;
                 updateCheckboxVisual(cb);
-
                 if (cb.id === 'opt-custom') {
                     const customInput = document.getElementById('opt-custom-input');
                     customInput.disabled = !selectAll;
@@ -2792,9 +2477,7 @@ ${hintInstruction}
 
         function getCurrentMinutesText() {
             const outputEl = document.getElementById('output-text');
-            if (outputEl.querySelector('.placeholder-box') || !outputEl.innerText.trim()) {
-                return '';
-            }
+            if (outputEl.querySelector('.placeholder-box') || !outputEl.innerText.trim()) return '';
             return outputEl.innerText.trim();
         }
 
@@ -2813,9 +2496,7 @@ ${hintInstruction}
                     taskLines.push('【タスク一覧】');
                     continue;
                 }
-                if (inTaskSection && (/^■\s*/.test(trimmed) || /^#{1,3}\s*/.test(trimmed))) {
-                    break;
-                }
+                if (inTaskSection && (/^■\s*/.test(trimmed) || /^#{1,3}\s*/.test(trimmed))) break;
                 if (inTaskSection && trimmed) {
                     const bullet = trimmed.startsWith('・') || trimmed.startsWith('-') || trimmed.startsWith('*')
                         ? trimmed.replace(/^[・\-*]\s*/, '☐ ')
@@ -2824,10 +2505,7 @@ ${hintInstruction}
                 }
             }
 
-            if (taskLines.length <= 1) {
-                return showToast("タスク項目が見つかりませんでした。");
-            }
-
+            if (taskLines.length <= 1) return showToast("タスク項目が見つかりませんでした。");
             await writePlainText(taskLines.join('\n'), "タスク一覧をコピーしました！", "タスクをコピーしたよ！");
         }
 
@@ -3032,9 +2710,7 @@ ${hintInstruction}
                 return showToast("「その他」の項目名を入力してください。");
             }
 
-            if (hasCustomItem && customItemText) {
-                selectedItems.push(customItemText);
-            }
+            if (hasCustomItem && customItemText) selectedItems.push(customItemText);
 
             const langMode = document.getElementById('output-language').value;
             const highlightMode = document.querySelector('input[name="ai-highlight"]:checked')?.value || 'none';
@@ -3044,9 +2720,7 @@ ${hintInstruction}
                 ? '強調のための「**」などのMarkdown記号は一切使用しないでください。'
                 : '重要な結論、数値、期限、担当者などのキーワードのみを「**重要語句**」のようにアスタリスク2つで囲んで強調してください。見出し全体は囲まないでください。';
 
-            const hintSection = participantsHint
-                ? `\n【参加者ヒント】\n${participantsHint}\n`
-                : '';
+            const hintSection = participantsHint ? `\n【参加者ヒント】\n${participantsHint}\n` : '';
 
             const prompt = `あなたは優秀なビジネス書記です（日本語・英語双方の会議体やビジネス慣習に精通しています）。以下の【会議の文字起こし】をもとに、指定された条件で読みやすく構造化された議事録を作成してください。
 【出力項目】
