@@ -285,13 +285,13 @@
             margin-top: 4px;
         }
 
-        /* ---------------- ワークスペース（左：STEP 1、右：STEP 2 ＋ STEP 3） ---------------- */
+        /* ---------------- ワークスペース（左：STEP 1 ＋ STEP 2、右：STEP 3） ---------------- */
         .workspace {
             max-width: 1440px;
-            margin: 24px auto;
+            margin: 20px auto;
             padding: 0 24px 96px 24px;
             display: flex;
-            gap: 24px;
+            gap: 20px;
             align-items: stretch;
             flex-grow: 1;
             width: 100%;
@@ -304,25 +304,24 @@
         .column {
             display: flex;
             flex-direction: column;
-            gap: 20px;
-            flex: 0.95;
+            gap: 16px;
+            flex: 0.88;
+            min-width: 0;
         }
 
         .column-right {
-            flex: 1.2;
+            flex: 1.25;
+            min-width: 0;
         }
 
         #panel-step1 {
-            flex: 1 1 auto;
+            flex: 0 0 auto;
             display: flex;
             flex-direction: column;
         }
 
-        #panel-step1 .panel-body {
-            flex: 1 1 auto;
-            display: flex;
-            flex-direction: column;
-        }
+        #panel-step1 .panel-header { padding: 11px 18px; }
+        #panel-step1 .panel-body { padding: 14px 18px; }
 
         #panel-step2 {
             flex: 0 0 auto;
@@ -330,8 +329,8 @@
             flex-direction: column;
         }
 
-        #panel-step2 .panel-header { padding: 12px 20px; }
-        #panel-step2 .panel-body { padding: 14px 20px; }
+        #panel-step2 .panel-header { padding: 11px 18px; }
+        #panel-step2 .panel-body { padding: 14px 18px; }
 
         #panel-step3 {
             flex: 1 1 auto;
@@ -390,7 +389,7 @@
         }
 
         .panel-title {
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             font-weight: 700;
             color: var(--text-primary);
             margin: 0;
@@ -403,7 +402,6 @@
         .textarea-wrapper {
             position: relative;
             border-radius: var(--radius-lg);
-            flex: 1 1 auto;
             display: flex;
             flex-direction: column;
         }
@@ -416,14 +414,14 @@
 
         #transcript-input {
             width: 100%;
-            flex: 1 1 auto;
-            min-height: 360px;
-            padding: 16px;
+            min-height: 170px;
+            max-height: 360px;
+            padding: 12px 14px;
             border: 1.5px solid var(--border-light);
             border-radius: var(--radius-lg);
             font-family: inherit;
-            font-size: 0.94rem;
-            line-height: 1.75;
+            font-size: 0.9rem;
+            line-height: 1.65;
             color: var(--text-primary);
             background-color: var(--bg-subtle);
             resize: vertical;
@@ -456,14 +454,14 @@
 
         /* 参加者ヒント＆発話ごとAI話者分離＆複数一括置換エリア */
         .speaker-tools-box {
-            margin-top: 12px;
-            padding: 12px;
+            margin-top: 10px;
+            padding: 10px 12px;
             background-color: #f8fafc;
             border: 1.5px solid var(--border-light);
             border-radius: var(--radius-md);
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
 
         .speaker-hint-row {
@@ -474,11 +472,11 @@
         }
 
         .speaker-hint-input {
-            flex: 1 1 200px;
-            padding: 7px 11px;
+            flex: 1 1 180px;
+            padding: 6px 10px;
             border: 1px solid var(--border-medium);
             border-radius: 6px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-family: inherit;
             background-color: #ffffff;
             color: var(--text-primary);
@@ -492,12 +490,12 @@
 
         .btn-diarize {
             width: 100%;
-            padding: 8px 14px;
+            padding: 7px 12px;
             border-radius: var(--radius-md);
             border: none;
             background: linear-gradient(135deg, #14b8a6, #0d9488);
             color: #ffffff;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
@@ -520,7 +518,7 @@
         /* 複数人一括置換リスト */
         .replace-section {
             border-top: 1px dashed var(--border-medium);
-            padding-top: 8px;
+            padding-top: 7px;
             display: flex;
             flex-direction: column;
             gap: 6px;
@@ -536,8 +534,8 @@
         .replace-rows-container {
             display: flex;
             flex-direction: column;
-            gap: 6px;
-            max-height: 150px;
+            gap: 5px;
+            max-height: 120px;
             overflow-y: auto;
         }
 
@@ -549,11 +547,11 @@
 
         .replace-pair-row input {
             flex: 1 1 0;
-            min-width: 70px;
-            padding: 5px 8px;
+            min-width: 65px;
+            padding: 4px 8px;
             border: 1px solid var(--border-medium);
             border-radius: 6px;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-family: inherit;
             background-color: #ffffff;
             color: var(--text-primary);
@@ -581,8 +579,8 @@
         }
 
         .input-footer-hint {
-            margin-top: 8px;
-            font-size: 0.78rem;
+            margin-top: 6px;
+            font-size: 0.75rem;
             color: var(--text-muted);
             display: flex;
             justify-content: space-between;
@@ -595,24 +593,24 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: var(--text-muted);
             font-weight: 500;
             flex-wrap: wrap;
         }
 
         .link-btn {
-            background: none; border: none; padding: 3px 7px; border-radius: 4px;
-            font-size: 0.82rem; font-weight: 700; color: var(--text-secondary);
+            background: none; border: none; padding: 3px 6px; border-radius: 4px;
+            font-size: 0.8rem; font-weight: 700; color: var(--text-secondary);
             cursor: pointer; transition: all 0.2s; font-family: inherit;
         }
 
         .link-btn:hover { background-color: var(--bg-subtle); color: var(--accent-primary); }
 
         .btn-sub {
-            padding: 4px 10px;
+            padding: 4px 9px;
             border-radius: 6px;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
             border: 1px solid var(--border-medium);
             background-color: #ffffff;
@@ -636,7 +634,7 @@
         .sample-select {
             padding: 4px 6px;
             border-radius: 6px;
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             font-weight: 700;
             border: 1px solid var(--border-medium);
             background-color: #ffffff;
@@ -650,35 +648,35 @@
         }
 
         /* コンパクト化された STEP 2 設定ブロック */
-        .setting-block { margin-bottom: 12px; }
-        .setting-block:last-of-type { margin-bottom: 12px; }
+        .setting-block { margin-bottom: 10px; }
+        .setting-block:last-of-type { margin-bottom: 10px; }
 
         .setting-label-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
             gap: 8px;
             flex-wrap: wrap;
         }
 
-        .setting-label { font-size: 0.84rem; font-weight: 700; color: var(--text-primary); }
+        .setting-label { font-size: 0.82rem; font-weight: 700; color: var(--text-primary); }
 
         .preset-bar {
             display: flex;
-            gap: 6px;
+            gap: 5px;
             flex-wrap: wrap;
             align-items: center;
             margin-bottom: 8px;
         }
 
         .preset-btn {
-            padding: 4px 11px;
+            padding: 4px 10px;
             border-radius: 14px;
             border: 1px solid var(--border-medium);
             background-color: #ffffff;
             color: var(--text-secondary);
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 700;
             cursor: pointer;
             font-family: inherit;
@@ -696,15 +694,15 @@
             box-shadow: 0 2px 6px rgba(59, 130, 246, 0.25);
         }
 
-        .options-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+        .options-grid { display: flex; flex-wrap: wrap; gap: 5px; }
 
         .chip-item input[type="checkbox"] { display: none; }
 
         .chip-item label {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 4px 10px; background-color: var(--bg-surface);
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 3px 9px; background-color: var(--bg-surface);
             border: 1.5px solid var(--border-light); border-radius: 16px;
-            font-size: 0.79rem; font-weight: 600; color: var(--text-secondary);
+            font-size: 0.77rem; font-weight: 600; color: var(--text-secondary);
             cursor: pointer; transition: all 0.15s ease; user-select: none;
         }
 
@@ -716,7 +714,7 @@
         }
 
         .chip-check {
-            width: 14px; height: 14px; border: 1.5px solid var(--border-medium);
+            width: 13px; height: 13px; border: 1.5px solid var(--border-medium);
             border-radius: 3px; display: inline-flex; align-items: center; justify-content: center;
             background-color: #ffffff; transition: all 0.15s;
         }
@@ -729,18 +727,18 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            flex: 1 1 200px;
+            flex: 1 1 180px;
         }
 
         .chip-item.custom-chip { flex-shrink: 0; }
 
         .custom-item-input {
             flex-grow: 1;
-            min-width: 130px;
-            padding: 4px 10px;
+            min-width: 110px;
+            padding: 3px 9px;
             border: 1.5px solid var(--border-light);
             border-radius: 16px;
-            font-size: 0.79rem;
+            font-size: 0.77rem;
             font-family: inherit;
             transition: all 0.15s ease;
             background-color: var(--bg-surface);
@@ -760,29 +758,25 @@
 
         .step2-compact-row {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-
-        @media (max-width: 640px) {
-            .step2-compact-row { grid-template-columns: 1fr; gap: 10px; }
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
         }
 
         .volume-level-badge {
-            font-size: 0.74rem; font-weight: 700; color: var(--accent-primary);
+            font-size: 0.72rem; font-weight: 700; color: var(--accent-primary);
             background-color: var(--accent-soft); padding: 2px 8px; border-radius: 10px;
         }
 
         .volume-bar-container {
-            display: flex; width: 100%; height: 30px;
+            display: flex; width: 100%; height: 28px;
             border: 1.5px solid var(--border-light); border-radius: var(--radius-md);
             overflow: hidden; background-color: var(--bg-subtle); user-select: none;
         }
 
         .volume-segment {
             flex: 1; display: flex; align-items: center; justify-content: center;
-            font-size: 0.78rem; font-weight: 700; color: var(--text-secondary);
+            font-size: 0.75rem; font-weight: 700; color: var(--text-secondary);
             border-right: 1px solid var(--border-light); cursor: pointer;
             transition: all 0.15s;
         }
@@ -801,7 +795,7 @@
             padding: 0 10px;
             border: 1.5px solid var(--border-light);
             border-radius: var(--radius-md);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
             color: var(--text-primary);
             background-color: var(--bg-surface);
@@ -814,15 +808,15 @@
             border-color: var(--accent-primary);
         }
 
-        .highlight-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+        .highlight-presets { display: flex; flex-wrap: wrap; gap: 5px; }
 
         .preset-radio input[type="radio"] { display: none; }
 
         .preset-radio label {
             display: inline-flex; align-items: center; gap: 4px;
-            padding: 4px 9px; border: 1.5px solid var(--border-light);
+            padding: 4px 8px; border: 1.5px solid var(--border-light);
             border-radius: var(--radius-md); background-color: var(--bg-surface);
-            font-size: 0.77rem; color: var(--text-secondary); cursor: pointer;
+            font-size: 0.75rem; color: var(--text-secondary); cursor: pointer;
             transition: all 0.15s; font-weight: 600;
         }
 
@@ -832,10 +826,10 @@
         }
 
         .btn-primary {
-            width: 100%; padding: 12px 18px;
+            width: 100%; padding: 11px 16px;
             background: linear-gradient(135deg, #2563eb, #1d4ed8);
             color: #ffffff; border: none; border-radius: var(--radius-lg);
-            font-size: 0.96rem; font-weight: 700; cursor: pointer;
+            font-size: 0.94rem; font-weight: 700; cursor: pointer;
             display: inline-flex; align-items: center; justify-content: center; gap: 8px;
             transition: all 0.2s; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
         }
@@ -1040,9 +1034,9 @@
 
         #output-text {
             flex: 1 1 auto;
-            min-height: 360px;
-            max-height: 600px;
-            padding: 20px 24px;
+            min-height: 480px;
+            max-height: 760px;
+            padding: 20px 24px 64px 24px;
             font-size: 0.96rem;
             line-height: 1.8;
             color: var(--text-primary);
@@ -1054,7 +1048,7 @@
         #output-text:focus { background-color: #fefeff; }
 
         .placeholder-box {
-            color: var(--text-muted); text-align: center; padding: 80px 20px; font-size: 0.92rem; font-weight: 500;
+            color: var(--text-muted); text-align: center; padding: 100px 20px; font-size: 0.92rem; font-weight: 500;
         }
 
         .processing-overlay {
@@ -1350,8 +1344,9 @@
     </div>
 
     <main class="workspace">
-        <!-- 左カラム：STEP 1 -->
+        <!-- 左カラム：STEP 1 ＋ STEP 2 -->
         <div class="column">
+            <!-- STEP 1 -->
             <section class="panel" id="panel-step1">
                 <div class="panel-header">
                     <div class="panel-title-group">
@@ -1422,11 +1417,8 @@
                     </div>
                 </div>
             </section>
-        </div>
 
-        <!-- 右カラム：STEP 2 ＋ STEP 3 -->
-        <div class="column column-right">
-            <!-- STEP 2 -->
+            <!-- STEP 2（左カラム下段に配置） -->
             <section class="panel" id="panel-step2">
                 <div class="panel-header">
                     <div class="panel-title-group">
@@ -1434,16 +1426,16 @@
                         <h2 class="panel-title">出力条件の設定</h2>
                     </div>
                     <div class="preset-bar" style="margin-bottom: 0;">
-                        <span style="font-size: 0.78rem; color: var(--text-secondary); font-weight: 700;">プリセット：</span>
+                        <span style="font-size: 0.76rem; color: var(--text-secondary); font-weight: 700;">プリセット：</span>
                         <button type="button" class="preset-btn" data-preset="regular" title="クリックで適用 / もう一度クリックで解除">定例会議（簡潔）</button>
                         <button type="button" class="preset-btn" data-preset="client" title="クリックで適用 / もう一度クリックで解除">商談・社外向け</button>
                         <button type="button" class="preset-btn" data-preset="brainstorm" title="クリックで適用 / もう一度クリックで解除">ブレスト・アイデア出し</button>
                     </div>
                 </div>
                 <div class="panel-body">
-                    <details style="margin-bottom: 12px; border: 1.5px solid var(--border-light); border-radius: var(--radius-md); padding: 8px 12px; background-color: var(--bg-canvas);">
-                        <summary style="cursor: pointer; font-size: 0.83rem; font-weight: 700; color: var(--text-secondary); user-select: none;">⚙️ 詳細な出力条件をカスタマイズ（抽出項目・情報量・言語・AI強調）</summary>
-                        <div style="margin-top: 12px;">
+                    <details style="margin-bottom: 10px; border: 1.5px solid var(--border-light); border-radius: var(--radius-md); padding: 8px 12px; background-color: var(--bg-canvas);">
+                        <summary style="cursor: pointer; font-size: 0.81rem; font-weight: 700; color: var(--text-secondary); user-select: none;">⚙️ 詳細な出力条件をカスタマイズ（抽出項目・情報量・言語・AI強調）</summary>
+                        <div style="margin-top: 10px;">
                             <div class="setting-block">
                                 <div class="setting-label-row">
                                     <span class="setting-label">1. 抽出する項目</span>
@@ -1544,7 +1536,10 @@
                     </button>
                 </div>
             </section>
+        </div>
 
+        <!-- 右カラム：STEP 3 専用 -->
+        <div class="column column-right">
             <!-- STEP 3 -->
             <section class="panel" id="panel-step3">
                 <div class="panel-header">
@@ -1692,7 +1687,7 @@
         const FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
 
         const OUTPUT_PLACEHOLDER_HTML = `<div class="placeholder-box" contenteditable="false">
-            左側の「STEP 1」に会議テキストまたは音声ファイル（.mp3 / .m4a / .wav）を入力し、右上の「STEP 2」で条件を選んで「議事録を作成する」を押してください。<br><br>
+            左上の「STEP 1」に会議テキストまたは音声ファイル（.mp3 / .m4a / .wav）を入力し、左下の「STEP 2」で条件を選んで「議事録を作成する」を押してください。<br><br>
             同じスピーカーで話している場合は、STEP 1の「参加者ヒント」を入力して<strong>「🤖 発話ごとにAI話者分離」</strong>を押すと発言者ごとに自動で分けられます。
         </div>`;
 
